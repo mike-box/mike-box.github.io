@@ -1,0 +1,1278 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Mike Meng">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="leetcode contest 529本周的题目确实比较水的题目，但是还算是正常难度的题目。 Q1. 统计优势元素的数量给你一个整数数组 nums。 如果 nums 中的某个元素 大于或等于 其相邻元素的平均值，则称它为 优势 元素。 nums[i] 的相邻元素是 nums[i - 1] 和 nums[i + 1]，仅在对应下标存在时计入。 没有相邻元素的单个元素视为 优势 元素。 返回 num">
+<meta property="og:type" content="article">
+<meta property="og:title" content="leetcode biweekly contest 529">
+<meta property="og:url" content="http://example.com/2026/12/31/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B%E9%A2%98%E8%A7%A3/241/index.html">
+<meta property="og:site_name" content="且听疯吟">
+<meta property="og:description" content="leetcode contest 529本周的题目确实比较水的题目，但是还算是正常难度的题目。 Q1. 统计优势元素的数量给你一个整数数组 nums。 如果 nums 中的某个元素 大于或等于 其相邻元素的平均值，则称它为 优势 元素。 nums[i] 的相邻元素是 nums[i - 1] 和 nums[i + 1]，仅在对应下标存在时计入。 没有相邻元素的单个元素视为 优势 元素。 返回 num">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://assets.leetcode.com/uploads/2026/08/31/4763e1ffdrawio.png">
+<meta property="og:image" content="https://assets.leetcode.com/uploads/2026/08/31/4763e2drawio.png">
+<meta property="og:image" content="https://assets.leetcode.com/uploads/2026/08/31/4743e3drawio.png">
+<meta property="og:image" content="https://raw.githubusercontent.com/mike-box/pic/main/qrcode_for_gh_f998262ac369_344.jpg">
+<meta property="article:published_time" content="2026-12-31T09:57:29.355Z">
+<meta property="article:modified_time" content="2026-12-31T09:57:29.355Z">
+<meta property="article:author" content="Mike Meng">
+<meta property="article:tag" content="力扣周赛赛">
+<meta property="article:tag" content="题解">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://assets.leetcode.com/uploads/2026/08/31/4763e1ffdrawio.png">
+  
+  
+  
+  <title>leetcode biweekly contest 529 - 且听疯吟</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>Home</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>Archives</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Categories</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>Tags</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>About</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>Home</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>Archives</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Categories</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>Tags</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>About</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>Search</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="Light"
+               data-label-dark="Dark">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">Dark</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="leetcode biweekly contest 529"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-31 17:57" pubdate>
+          December 31, 2026 pm
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          7.5k words
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          63 mins
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">leetcode biweekly contest 529</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="leetcode-contest-529"><a href="#leetcode-contest-529" class="headerlink" title="leetcode contest 529"></a>leetcode contest 529</h2><p>本周的题目确实比较水的题目，但是还算是正常难度的题目。</p>
+<h3 id="Q1-统计优势元素的数量"><a href="#Q1-统计优势元素的数量" class="headerlink" title="Q1. 统计优势元素的数量"></a><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-529/problems/count-dominant-elements/">Q1. 统计优势元素的数量</a></h3><p>给你一个整数数组 <code>nums</code>。</p>
+<p>如果 <code>nums</code> 中的某个元素 <strong>大于或等于</strong> 其相邻元素的平均值，则称它为 <strong>优势</strong> 元素。</p>
+<p><code>nums[i]</code> 的相邻元素是 <code>nums[i - 1]</code> 和 <code>nums[i + 1]</code>，仅在对应下标存在时计入。</p>
+<p>没有相邻元素的单个元素视为 <strong>优势</strong> 元素。</p>
+<p>返回 <code>nums</code> 中 <strong>优势</strong> 元素的数量。</p>
+<p><strong>示例 1：</strong></p>
+<p><strong>输入：</strong> nums = [1,10,2]</p>
+<p><strong>输出：</strong> 1</p>
+<p><strong>解释：</strong></p>
+<ul>
+<li>对于 <code>nums[0] = 1</code>，它唯一的相邻元素是 10。由于 <code>1 &lt; 10</code>，它不是优势元素。</li>
+<li>对于 <code>nums[1] = 10</code>，它的相邻元素是 1 和 2，平均值为 <code>(1 + 2) / 2 = 1.5</code>。由于 <code>10 &gt; 1.5</code>，它是优势元素。</li>
+<li>对于 <code>nums[2] = 2</code>，它唯一的相邻元素是 10。由于 <code>2 &lt; 10</code>，它不是优势元素。</li>
+</ul>
+<p>因此，答案是 1。</p>
+<p><strong>示例 2：</strong></p>
+<p><strong>输入：</strong> nums = [6,4,2]</p>
+<p><strong>输出：</strong> 2</p>
+<p><strong>解释：</strong></p>
+<ul>
+<li>对于 <code>nums[0] = 6</code>，它唯一的相邻元素是 4。由于 <code>6 &gt; 4</code>，它是优势元素。</li>
+<li>对于 <code>nums[1] = 4</code>，它的相邻元素是 6 和 2，平均值为 <code>(6 + 2) / 2 = 4</code>。由于 <code>4 = 4</code>，它是优势元素。</li>
+<li>对于 <code>nums[2] = 2</code>，它唯一的相邻元素是 4。由于 <code>2 &lt; 4</code>，它不是优势元素。</li>
+</ul>
+<p>因此，答案是 2。</p>
+<p><strong>示例 3：</strong></p>
+<p><strong>输入：</strong> nums = [7]</p>
+<p><strong>输出：</strong> 1</p>
+<p><strong>解释：</strong></p>
+<ul>
+<li>对于 <code>nums[0] = 7</code>，它没有相邻元素，因此它是优势元素。</li>
+</ul>
+<p>因此，答案是 1。</p>
+<p><strong>提示：</strong></p>
+<ul>
+<li><code>1 &lt;= nums.length &lt;= 100</code></li>
+<li><code>1 &lt;= nums[i] &lt;= 100</code></li>
+</ul>
+<h4 id="地址"><a href="#地址" class="headerlink" title="地址"></a>地址</h4><p><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-529/problems/count-dominant-elements/description/">https://leetcode.cn/contest/weekly-contest-529/problems/count-dominant-elements/description/</a></p>
+<h4 id="题意"><a href="#题意" class="headerlink" title="题意"></a>题意</h4><pre><code class="hljs">模拟
+</code></pre><h4 id="思路"><a href="#思路" class="headerlink" title="思路"></a>思路</h4><ol>
+<li>我们直接模拟即可，依次枚举数组中的每个元素</li>
+<li>复杂度分析：</li>
+</ol>
+<ul>
+<li>时间复杂度：$O(n)$，其中 $n$ 表示给定数组的长度。</li>
+<li>空间复杂度：$O(1)$。</li>
+</ul>
+<h4 id="代码"><a href="#代码" class="headerlink" title="代码"></a>代码</h4><figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><code class="hljs C++"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br><span class="hljs-keyword">public</span>:<br>    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">countDominantElements</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; nums)</span> </span>&#123;<br>        <span class="hljs-type">int</span> n = nums.<span class="hljs-built_in">size</span>();<br>        <span class="hljs-keyword">if</span> (n == <span class="hljs-number">1</span>) &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>        &#125;<br><br>        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;<br>            <span class="hljs-keyword">if</span> (i == <span class="hljs-number">0</span>) &#123;<br>                <span class="hljs-keyword">if</span> (nums[i] &gt;= nums[i + <span class="hljs-number">1</span>]) &#123;<br>                    ans++;<br>                &#125;<br>            &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (i == n - <span class="hljs-number">1</span>) &#123;<br>                <span class="hljs-keyword">if</span> (nums[i] &gt;= nums[i - <span class="hljs-number">1</span>]) &#123;<br>                    ans++;<br>                &#125;<br>            &#125; <span class="hljs-keyword">else</span> &#123;<br>                 <span class="hljs-keyword">if</span> (nums[i] * <span class="hljs-number">2</span> &gt;= nums[i - <span class="hljs-number">1</span>] + nums[i + <span class="hljs-number">1</span>]) &#123;<br>                    ans++;<br>                &#125;<br>            &#125;<br>        &#125;<br><br>        <span class="hljs-keyword">return</span> ans;<br>    &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+<h3 id="Q2-使数组中所有元素相等的最小成本"><a href="#Q2-使数组中所有元素相等的最小成本" class="headerlink" title="Q2. 使数组中所有元素相等的最小成本"></a><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-529/problems/minimum-cost-to-make-all-array-elements-equal/">Q2. 使数组中所有元素相等的最小成本</a></h3><p>给你一个长度为 <code>n</code> 的整数数组 <code>nums</code>。</p>
+<p>你可以从以下操作中 <strong>任意</strong> 选择，执行 <strong>任意</strong> 次，顺序 <strong>任意</strong>。</p>
+<ul>
+<li><strong>前缀操作</strong>：选择一个满足 <code>0 &lt; i &lt; n - 1</code> 的下标 <code>i</code>，将下标从 0 到 <code>i - 1</code> 的 <strong>所有</strong> 元素设为 <code>nums[i]</code>。该操作的成本为 <code>i * nums[i]</code>。</li>
+<li><strong>后缀操作</strong>：选择一个满足 <code>0 &lt; i &lt; n - 1</code> 的下标 <code>i</code>，将下标从 <code>i + 1</code> 到 <code>n - 1</code> 的 <strong>所有</strong> 元素设为 <code>nums[i]</code>。该操作的成本为 <code>(n - i - 1) * nums[i]</code>。</li>
+</ul>
+<p>操作的成本根据 <code>nums[i]</code> 的 <strong>当前</strong> 值计算。所选前缀或后缀中的每个元素都计入成本，即使该元素已经等于 <code>nums[i]</code>。</p>
+<p>返回使 <code>nums</code> 中 <strong>所有</strong> 元素都相等所需的 <strong>最小总成本</strong>。</p>
+<p><strong>示例 1：</strong></p>
+<p><strong>输入：</strong> nums = [1,2,3]</p>
+<p><strong>输出：</strong> 4</p>
+<p><strong>解释：</strong></p>
+<p>以下是一种达到最小成本的操作序列：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>nums</th>
+<th>操作</th>
+<th>i</th>
+<th>修改后的 nums</th>
+<th>成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[1, 2, 3]</td>
+<td>后缀</td>
+<td>1</td>
+<td>[1, 2, 2]</td>
+<td>(3 - 1 - 1) * 2 = 2</td>
+</tr>
+<tr>
+<td>[1, 2, 2]</td>
+<td>前缀</td>
+<td>1</td>
+<td>[2, 2, 2]</td>
+<td>1 * 2 = 2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>因此，总成本为 <code>2 + 2 = 4</code>。</p>
+<p><strong>示例 2：</strong></p>
+<p><strong>输入：</strong> nums = [3,3,3,6,3,3]</p>
+<p><strong>输出：</strong> 9</p>
+<p><strong>解释：</strong></p>
+<p>以下是一种达到最小成本的操作序列：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>nums</th>
+<th>操作</th>
+<th>i</th>
+<th>修改后的 nums</th>
+<th>成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[3, 3, 3, 6, 3, 3]</td>
+<td>后缀</td>
+<td>2</td>
+<td>[3, 3, 3, 3, 3, 3]</td>
+<td>(6 - 2 - 1) * 3 = 9</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>因此，总成本为 9。</p>
+<p><strong>示例 3：</strong></p>
+<p><strong>输入：</strong> nums = [3,4,4,5,4,4,3]</p>
+<p><strong>输出：</strong> 20</p>
+<p><strong>解释：</strong></p>
+<p>以下是一种达到最小成本的操作序列：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>nums</th>
+<th>操作</th>
+<th>i</th>
+<th>修改后的 nums</th>
+<th>成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[3, 4, 4, 5, 4, 4, 3]</td>
+<td>前缀</td>
+<td>4</td>
+<td>[4, 4, 4, 4, 4, 4, 3]</td>
+<td>4 * 4 = 16</td>
+</tr>
+<tr>
+<td>[4, 4, 4, 4, 4, 4, 3]</td>
+<td>后缀</td>
+<td>5</td>
+<td>[4, 4, 4, 4, 4, 4, 4]</td>
+<td>(7 - 5 - 1) * 4 = 4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>因此，总成本为 <code>16 + 4 = 20</code>。</p>
+<p><strong>提示：</strong></p>
+<ul>
+<li><code>3 &lt;= n == nums.length &lt;= 105</code></li>
+<li><code>1 &lt;= nums[i] &lt;= 109</code></li>
+</ul>
+<h3 id="地址-1"><a href="#地址-1" class="headerlink" title="地址"></a>地址</h3><p><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-529/problems/minimum-cost-to-make-all-array-elements-equal/description/">https://leetcode.cn/contest/weekly-contest-529/problems/minimum-cost-to-make-all-array-elements-equal/description/</a></p>
+<h4 id="题意-1"><a href="#题意-1" class="headerlink" title="题意"></a>题意</h4><pre><code class="hljs">枚举
+</code></pre><h4 id="思路-1"><a href="#思路-1" class="headerlink" title="思路"></a>思路</h4><ol>
+<li><p>我们计算每个元素相同的前缀与后缀即可，然后枚举每个元素；</p>
+</li>
+<li><p>复杂度分析：</p>
+</li>
+</ol>
+<ul>
+<li>时间复杂度：$O(n)$，其中 $n$  表示给定的数组的长度</li>
+<li>空间复杂度：$O(n)$，其中 $n$  表示给定的数组的长度；</li>
+</ul>
+<h4 id="代码-1"><a href="#代码-1" class="headerlink" title="代码"></a>代码</h4><figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><code class="hljs c++"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br><span class="hljs-keyword">public</span>:<br>    <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">minCost</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; nums)</span> </span>&#123;<br>        <span class="hljs-type">int</span> n = nums.<span class="hljs-built_in">size</span>();<br>        <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">prefix</span><span class="hljs-params">(n)</span>, <span class="hljs-title">suffix</span><span class="hljs-params">(n)</span></span>;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>, j = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;<br>            <span class="hljs-keyword">if</span> (nums[i] == nums[j]) &#123;<br>                prefix[i] = j;<br>            &#125; <span class="hljs-keyword">else</span> &#123;<br>                prefix[i] = i;<br>                j = i;<br>            &#125;<br>        &#125;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = n - <span class="hljs-number">1</span>, j = n - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; i--) &#123;<br>            <span class="hljs-keyword">if</span> (nums[i] == nums[j]) &#123;<br>                suffix[i] = j;<br>            &#125; <span class="hljs-keyword">else</span> &#123;<br>                suffix[i] = i;<br>                j = i;<br>            &#125;<br>        &#125;<br>        <span class="hljs-type">long</span> <span class="hljs-type">long</span> total = LLONG_MAX;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; n - <span class="hljs-number">1</span>; i++) &#123;<br>            total = <span class="hljs-built_in">min</span>(total, (<span class="hljs-type">long</span> <span class="hljs-type">long</span>)(n - suffix[i] - <span class="hljs-number">1</span> + prefix[i]) * nums[i]);<br>        &#125;<br><br>        <span class="hljs-keyword">return</span> total;<br>    &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+<hr>
+<h3 id="Q3-信号激活的最早时刻"><a href="#Q3-信号激活的最早时刻" class="headerlink" title="Q3. 信号激活的最早时刻"></a><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-529/problems/earliest-signal-activation-times/">Q3. 信号激活的最早时刻</a></h3><p>给你一个整数 <code>n</code> 和一张包含 <code>n</code> 个节点的 <strong>有向</strong> 图，节点编号从 0 到 <code>n - 1</code>。该图用二维数组 <code>edges</code> 表示，其中 <code>edges[i] = [ui, vi, delayi]</code> 表示一条从节点 <code>ui</code> 指向节点 <code>vi</code> 的边，信号沿这条边传播需要 <code>delayi</code> 个时间单位。</p>
+<p>如果存在一条从节点 <code>u</code> 指向节点 <code>v</code> 的边，则称节点 <code>u</code> 是节点 <code>v</code> 的一个 <strong>入邻居</strong>。</p>
+<p>节点 0 在时刻 0 处于 <strong>激活</strong> 状态，其余节点初始时均未激活。</p>
+<p>当一个节点在时刻 <code>t</code> 激活时，它会 <strong>立即</strong> 沿每条 <strong>出边</strong> 各发送一个信号。节点一旦激活，就会保持激活状态，不会再次发送这些信号。沿一条延迟为 <code>d</code> 的边发送的信号会在时刻 <code>t + d</code> 到达。</p>
+<p>另给你一个长度为 <code>n</code> 的整数数组 <code>requiredSignals</code>，其中 <code>requiredSignals[i]</code> 表示节点 <code>i</code> 在激活之前 <strong>必须</strong> 从多少个 <strong>不同的入邻居</strong> 收到信号。</p>
+<p>对于尚未激活的节点 <code>i</code>，它会在收到来自 <strong>至少</strong> <code>requiredSignals[i]</code> 个 <strong>不同的入邻居</strong> 的信号的 <strong>最早</strong> 时刻 <code>t</code> 激活。</p>
+<p>返回一个长度为 <code>n</code> 的数组 <code>ans</code>，其中 <code>ans[i]</code> 是节点 <code>i</code> 激活的 <strong>最早</strong> 时刻。如果节点 <code>i</code> <strong>永远不会</strong> 激活，则 <code>ans[i]</code> 应为 -1。</p>
+<p><strong>注意：</strong> <code>requiredSignals[0]</code> 的值不影响结果，因为节点 0 在时刻 0 就已激活，并在该时刻沿出边发送信号。</p>
+<p><strong>示例 1：</strong></p>
+<p><strong>输入：</strong> n = 3, edges = [[0,1,1],[0,2,1]], requiredSignals = [1,1,2]</p>
+<p><strong>输出：</strong> [0,1,-1]</p>
+<p><strong>解释：</strong></p>
+<ul>
+<li>节点 0 在时刻 0 处于激活状态，向节点 1 和节点 2 发送信号。</li>
+<li>在时刻 1，两个信号均已到达。节点 1 收到了所需的 1 个信号，因此激活。</li>
+<li>节点 2 需要收到来自 2 个不同入邻居的信号，但它只有一个入邻居，因此永远不会激活。</li>
+<li>因此，<code>ans = [0, 1, -1]</code>。</li>
+</ul>
+<p><strong>示例 2：</strong></p>
+<p><strong>输入：</strong> n = 4, edges = [[0,1,1],[0,2,1],[1,3,2],[2,3,2]], requiredSignals = [3,1,1,2]</p>
+<p><strong>输出：</strong> [0,1,1,3]</p>
+<p><strong>解释：</strong></p>
+<ul>
+<li>尽管 <code>requiredSignals[0] = 3</code>，节点 0 在时刻 0 仍处于激活状态，并向节点 1 和节点 2 发送信号。</li>
+<li>在时刻 1，节点 1 和节点 2 各自收到所需的 1 个信号并激活，随后各自立即向节点 3 发送一个信号。</li>
+<li>两个信号都在时刻 <code>1 + 2 = 3</code> 到达节点 3。它们来自两个不同的入邻居，因此节点 3 在时刻 3 激活。</li>
+<li>因此，<code>ans = [0, 1, 1, 3]</code>。</li>
+</ul>
+<p><strong>示例 3：</strong></p>
+<p><strong>输入：</strong> n = 4, edges = [[0,1,2],[1,2,3],[0,2,5],[2,3,1]], requiredSignals = [3,1,2,1]</p>
+<p><strong>输出：</strong> [0,2,5,6]</p>
+<p><strong>解释：</strong></p>
+<ul>
+<li>节点 0 在时刻 0 处于激活状态，向节点 1 和节点 2 发送信号。</li>
+<li>节点 1 在时刻 2 收到信号，随即激活并向节点 2 发送一个信号。</li>
+<li>在时刻 5，节点 2 收到来自节点 0 和节点 1 的信号，其中来自节点 1 的信号到达时刻为 <code>2 + 3 = 5</code>。节点 2 已收到来自 2 个不同入邻居的信号，满足激活条件，于是激活并向节点 3 发送一个信号。</li>
+<li>节点 3 在时刻 <code>5 + 1 = 6</code> 收到该信号并激活。</li>
+<li>因此，<code>ans = [0, 2, 5, 6]</code>。</li>
+</ul>
+<p><strong>示例 4：</strong></p>
+<p><strong>输入：</strong> n = 4, edges = [[0,1,2],[1,0,1],[1,2,1],[2,3,1],[3,2,1]], requiredSignals = [3,1,2,1]</p>
+<p><strong>输出：</strong> [0,2,-1,-1]</p>
+<p><strong>解释：</strong></p>
+<ul>
+<li>节点 0 在时刻 0 处于激活状态，向节点 1 发送一个信号。</li>
+<li>节点 1 在时刻 2 激活，并向节点 0 和节点 2 发送信号。这两个信号都在时刻 3 到达。</li>
+<li>节点 0 已经激活，因此收到另一个信号后不会再次发送信号。</li>
+<li>节点 2 必须收到节点 1 和节点 3 各自发出的信号，但它只收到了节点 1 发出的信号。节点 3 正在等待来自节点 2 的信号，因此节点 2 和节点 3 都不会激活。</li>
+<li>因此，<code>ans = [0, 2, -1, -1]</code>。</li>
+</ul>
+<p><strong>提示：</strong></p>
+<ul>
+<li><code>2 &lt;= n == requiredSignals.length &lt;= 105</code></li>
+<li><code>0 &lt;= edges.length &lt;= 105</code></li>
+<li><code>edges[i] = [ui, vi, delayi]</code></li>
+<li><code>0 &lt;= ui, vi &lt;= n - 1</code></li>
+<li><code>ui != vi</code></li>
+<li><code>1 &lt;= delayi &lt;= 109</code></li>
+<li>从任意节点 <code>ui</code> 到任意节点 <code>vi</code> 至多有一条有向边。</li>
+<li><code>1 &lt;= requiredSignals[i] &lt;= n - 1</code></li>
+</ul>
+<h3 id="地址-2"><a href="#地址-2" class="headerlink" title="地址"></a>地址</h3><p><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-526/problems/minimum-operations-to-sort-with-locked-indices/description/">https://leetcode.cn/contest/weekly-contest-526/problems/minimum-operations-to-sort-with-locked-indices/description/</a></p>
+<h4 id="题意-2"><a href="#题意-2" class="headerlink" title="题意"></a>题意</h4><figure class="highlight"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs">堆<br></code></pre></td></tr></table></figure>
+<h4 id="思路-2"><a href="#思路-2" class="headerlink" title="思路"></a>思路</h4><ol>
+<li>最小堆，我们按照访问时间从小到大访问每个节点，此时我们每访问一次节点则将 $requiredSignals$ 减少 $1$，<ul>
+<li>此时当 $requiredSignals &gt; 0$ 时: 表示节点 $u$ 未满足访问要求；</li>
+<li>此时当 $requiredSignals = 0$ 时: 表示节点 $u$ 满足访问要求，访问该节点并记录时间；</li>
+<li>此时当 $requiredSignals &lt; 0$ 时: 表示节点 $u$ 已经访问过，此时我们不需要再次访问该节点；</li>
+<li>还是非常经典的题目；</li>
+</ul>
+</li>
+<li>复杂度分析：</li>
+</ol>
+<ul>
+<li>时间复杂度：$𝑂(n + E)$，其中 $n$ 表示给定节点的数目；</li>
+<li>空间复杂度：$𝑂(n + E)$，其中 $n$ 表示给定节点的数目；</li>
+</ul>
+<h4 id="代码-2"><a href="#代码-2" class="headerlink" title="代码"></a>代码</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br>public:<br>    vector&lt;long long&gt; earliestActivationTimes(<span class="hljs-built_in">int</span> n, vector&lt;vector&lt;<span class="hljs-built_in">int</span>&gt;&gt;&amp; edges, vector&lt;<span class="hljs-built_in">int</span>&gt;&amp; requiredSignals) &#123;<br>        vector&lt;vector&lt;pair&lt;<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>&gt;&gt;&gt; g(n);<br>        <span class="hljs-keyword">for</span> (auto&amp; e : edges) &#123;<br>            g[e[<span class="hljs-number">0</span>]].<span class="hljs-title function_ invoke__">emplace_back</span>(e[<span class="hljs-number">1</span>], e[<span class="hljs-number">2</span>]);<br>        &#125;<br><br>        vector&lt;long long&gt; ans(n, -<span class="hljs-number">1</span>);<br>        priority_queue&lt;pair&lt;long long, <span class="hljs-built_in">int</span>&gt;, vector&lt;pair&lt;long long, <span class="hljs-built_in">int</span>&gt;&gt;, greater&lt;&gt;&gt; pq;<br>        pq.<span class="hljs-title function_ invoke__">emplace</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>);<br>        requiredSignals[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;<br><br>        <span class="hljs-keyword">while</span> (!pq.<span class="hljs-title function_ invoke__">empty</span>()) &#123;<br>            auto [t, x] = pq.<span class="hljs-title function_ invoke__">top</span>();<br>            pq.<span class="hljs-title function_ invoke__">pop</span>();<br>            requiredSignals[x]--;<br>            // 当节点已经未满足访问要求或者已经访问要求时，则跳过该节点，这点很重要，因为图中存在环<br>            <span class="hljs-keyword">if</span> (requiredSignals[x] != <span class="hljs-number">0</span>) &#123; <br>                <span class="hljs-keyword">continue</span>;<br>            &#125;<br>            ans[x] = t;<br>            <span class="hljs-keyword">for</span> (auto&amp; [y, delay] : g[x]) &#123;<br>                pq.<span class="hljs-title function_ invoke__">emplace</span>(t + delay, y);<br>            &#125;<br>        &#125;<br><br>        <span class="hljs-keyword">return</span> ans;<br>    &#125;<br>&#125;;<br><br></code></pre></td></tr></table></figure>
+<h3 id="Q4-删除数组的最小代价"><a href="#Q4-删除数组的最小代价" class="headerlink" title="Q4. 删除数组的最小代价"></a><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-529/problems/minimum-cost-to-delete-array/">Q4. 删除数组的最小代价</a></h3><p>给你一棵含有 <code>n</code> 个节点的树，节点编号从 0 到 <code>n - 1</code>，用一个二维整数数组 <code>edges</code> 表示。<code>edges[i] = [ui, vi, ci]</code> 表示节点 <code>ui</code> 和 <code>vi</code> 之间的一条边，其开销为 <code>ci</code>。</p>
+<p>同时给你一个长度为 <code>n</code> 的整数数组 <code>values</code>，其中 <code>values[i]</code> 是节点 <code>i</code> 的值。</p>
+<p>如果两个 <strong>不同</strong> 节点之间的路径上所有节点（包括两个端点）的值的按位异或结果在二进制表示中含有 <strong>偶数</strong> 个置位，则称该路径为 <strong>平衡异或</strong> 路径。</p>
+<p>一条路径的 <strong>开销</strong> 是其所有边开销的总和。</p>
+<p>返回一条平衡异或路径的 <strong>最小开销</strong> 。如果不存在这样的路径，返回 -1。</p>
+<p><strong>置位</strong> 是指一个数字的二进制表示中值为 1 的位。数字 0 含有零个置位。</p>
+<p><strong>示例 1：</strong></p>
+<p><img src="https://assets.leetcode.com/uploads/2026/08/31/4763e1ffdrawio.png" srcset="/img/loading.gif" lazyload alt="img"></p>
+<p><strong>输入：</strong> edges = [[0,1,4],[0,2,6],[0,3,3],[3,4,5]], values = [3,1,7,1,3]</p>
+<p><strong>输出：</strong> 7</p>
+<p><strong>解释：</strong></p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th style="text-align:center">平衡异或路径</th>
+<th style="text-align:center">异或值</th>
+<th style="text-align:center">总开销</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><code>1 - 0 - 2</code></td>
+<td style="text-align:center"><code>1 XOR 3 XOR 7 = 5</code></td>
+<td style="text-align:center"><code>4 + 6 = 10</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><code>1 - 0 - 3</code></td>
+<td style="text-align:center"><code>1 XOR 3 XOR 1 = 3</code></td>
+<td style="text-align:center"><code>4 + 3 = 7</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><code>1 - 0 - 3 - 4</code></td>
+<td style="text-align:center"><code>1 XOR 3 XOR 1 XOR 3 = 0</code></td>
+<td style="text-align:center"><code>4 + 3 + 5 = 12</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><code>2 - 0 - 3</code></td>
+<td style="text-align:center"><code>7 XOR 3 XOR 1 = 5</code></td>
+<td style="text-align:center"><code>6 + 3 = 9</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><code>2 - 0 - 3 - 4</code></td>
+<td style="text-align:center"><code>7 XOR 3 XOR 1 XOR 3 = 6</code></td>
+<td style="text-align:center"><code>6 + 3 + 5 = 14</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>最小开销为 7，由路径 <code>1 - 0 - 3</code> 达成。因此，答案为 7。</p>
+<p><strong>示例 2：</strong></p>
+<p><img src="https://assets.leetcode.com/uploads/2026/08/31/4763e2drawio.png" srcset="/img/loading.gif" lazyload alt="img"></p>
+<p><strong>输入：</strong> edges = [[0,1,5],[1,2,10]], values = [1,7,3]</p>
+<p><strong>输出：</strong> 5</p>
+<p><strong>解释：</strong></p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th style="text-align:center">平衡异或路径</th>
+<th style="text-align:center">异或值</th>
+<th style="text-align:center">总开销</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><code>0 - 1</code></td>
+<td style="text-align:center"><code>1 XOR 7 = 6</code></td>
+<td style="text-align:center"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><code>0 - 1 - 2</code></td>
+<td style="text-align:center"><code>1 XOR 7 XOR 3 = 5</code></td>
+<td style="text-align:center"><code>5 + 10 = 15</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>最小开销为 5，由路径 <code>0 - 1</code> 达成。因此，答案为 5。</p>
+<p><strong>示例 3：</strong></p>
+<p><img src="https://assets.leetcode.com/uploads/2026/08/31/4743e3drawio.png" srcset="/img/loading.gif" lazyload alt="img"></p>
+<p><strong>输入：</strong> edges = [[0,1,5],[0,2,7],[0,3,9]], values = [1,3,5,9]</p>
+<p><strong>输出：</strong> -1</p>
+<p><strong>解释：</strong></p>
+<ul>
+<li>任意两个不同节点之间的路径异或值在二进制下都含有奇数个置位。</li>
+<li>因此，不存在平衡异或路径，所以答案为 -1。</li>
+</ul>
+<p><strong>提示：</strong></p>
+<ul>
+<li><code>2 &lt;= n &lt;= 105</code></li>
+<li><code>edges.length == n - 1</code></li>
+<li><code>edges[i] = [ui, vi, ci]</code><ul>
+<li><code>0 &lt;= ui, vi &lt;= n - 1</code></li>
+<li><code>1 &lt;= ci &lt;= 109</code></li>
+</ul>
+</li>
+<li><code>values.length == n</code></li>
+<li><code>1 &lt;= values[i] &lt;= 109</code></li>
+<li><code>edges</code> 表示一棵合法的树。</li>
+</ul>
+<h3 id="地址-3"><a href="#地址-3" class="headerlink" title="地址"></a>地址</h3><p><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-529/problems/minimum-cost-to-delete-array/description/">https://leetcode.cn/contest/weekly-contest-529/problems/minimum-cost-to-delete-array/description/</a></p>
+<h3 id="题意-3"><a href="#题意-3" class="headerlink" title="题意"></a>题意</h3><blockquote>
+<p> 动态规划</p>
+</blockquote>
+<h4 id="思路-3"><a href="#思路-3" class="headerlink" title="思路"></a>思路</h4><ol>
+<li><p>首先我们可以知道无论如何选择数组 $nums$ 的第一个元素和最后一个元素一定会被选择，此时我们考察剩余的元素，我们发现如何剩余的数组中存在两个元素的和满足小于 $0$ ，无论如何排序，我们总可以选择到，假设存在：$a + b &lt; 0, c + d &lt; 0, e + f &lt; 0$，此时我们可以发现：假设这几个元素在数组的中索引从小到大为：$l_0,l_1,l_2,l_3,l_4,l_5$，此时我们可以依次选择：</p>
+<script type="math/tex; mode=display">
+(l_2,l_3),(l_1,l_4),(l_0,l_5)</script><p>这意味着我们总可以以某种顺序选择到这些元素，并得到他们的和，即为 $a + b + c + d+ e +f$；因此我们贪心的将剩余元素按照从小到大进行排序，每次选择值最小的两个元素，如何能够满足和小于 $0$ ,则选择这两个元素，否则则不选；</p>
+</li>
+<li><p>复杂度分析：</p>
+</li>
+</ol>
+<ul>
+<li>时间复杂度：$𝑂(n \log n)$，其中 $n$ 表示给定的数组的长度.</li>
+<li>空间复杂度：$𝑂(\log n)$，其中 $n$ 表示给定的数组的长度.</li>
+</ul>
+<h4 id="代码-3"><a href="#代码-3" class="headerlink" title="代码"></a>代码</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br>public:<br>    long long minCost(vector&lt;<span class="hljs-built_in">int</span>&gt;&amp; nums) &#123;<br>        <span class="hljs-built_in">int</span> n = nums.<span class="hljs-title function_ invoke__">size</span>();<br>        vector&lt;<span class="hljs-built_in">int</span>&gt; arr;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">1</span>; i &lt; n - <span class="hljs-number">1</span>; i++) &#123;<br>            arr.<span class="hljs-title function_ invoke__">emplace_back</span>(nums[i]);<br>        &#125;<br>        sort(arr.<span class="hljs-title function_ invoke__">begin</span>(), arr.<span class="hljs-title function_ invoke__">end</span>());<br>        long long total = nums[<span class="hljs-number">0</span>] + nums.<span class="hljs-title function_ invoke__">back</span>();<br>        <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">1</span>; i &lt; arr.<span class="hljs-title function_ invoke__">size</span>(); i += <span class="hljs-number">2</span>) &#123;<br>            <span class="hljs-keyword">if</span> (arr[i - <span class="hljs-number">1</span>] + arr[i] &lt; <span class="hljs-number">0</span>) &#123;<br>                total += arr[i - <span class="hljs-number">1</span>] + arr[i];<br>            &#125;<br>        &#125;<br><br>        <span class="hljs-keyword">return</span> total;<br>    &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+<p>欢迎关注和打赏，感谢支持！</p>
+<ul>
+<li><p>关注我的博客: <a target="_blank" rel="noopener" href="https://mike-box.github.io/">https://mike-box.github.io/</a></p>
+</li>
+<li><p>关注我的知乎：<a target="_blank" rel="noopener" href="https://www.zhihu.com/people/da-hua-niu">https://www.zhihu.com/people/da-hua-niu</a></p>
+</li>
+<li><p>关注我的微信公众号: 哪些奋斗者</p>
+<p><img src="https://raw.githubusercontent.com/mike-box/pic/main/qrcode_for_gh_f998262ac369_344.jpg" srcset="/img/loading.gif" lazyload alt=""></p>
+</li>
+</ul>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B/" class="category-chain-item">力扣周赛</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E9%A2%98%E8%A7%A3/" class="print-no-link">#题解</a>
+      
+        <a href="/tags/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B%E8%B5%9B/" class="print-no-link">#力扣周赛赛</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>leetcode biweekly contest 529</div>
+      <div>http://example.com/2026/12/31/力扣周赛题解/241/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>Author</div>
+          <div>Mike Meng</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Posted on</div>
+          <div>December 31, 2026</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>Licensed under</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - Attribution">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/31/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B%E9%A2%98%E8%A7%A3/239/" title="leetcode biweekly contest 526">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">leetcode biweekly contest 526</span>
+                        <span class="visible-mobile">Previous</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/31/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B%E9%A2%98%E8%A7%A3/243/" title="leetcode biweekly contest 531">
+                        <span class="hidden-mobile">leetcode biweekly contest 531</span>
+                        <span class="visible-mobile">Next</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>Table of Contents</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
+  </noscript>
+</body>
+</html>

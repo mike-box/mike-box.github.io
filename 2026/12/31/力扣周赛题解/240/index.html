@@ -1,0 +1,1239 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Mike Meng">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="leetcode contest 528本周的题目确实比较水的题目，但是还算是正常难度的题目。 Q1. 统计一致子数组数目 I给你一个整数数组 nums。 如果一个子数组中所有元素的 按位与 运算结果等于该子数组的 最小值 ，则称该子数组为 一致子数组 。 返回 nums 中 一致子数组 的个数。 子数组 是数组中一个连续、非空的元素序列。 示例 1： 输入： nums &#x3D; [5,3,1,2] 输">
+<meta property="og:type" content="article">
+<meta property="og:title" content="leetcode biweekly contest 528">
+<meta property="og:url" content="http://example.com/2026/12/31/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B%E9%A2%98%E8%A7%A3/240/index.html">
+<meta property="og:site_name" content="且听疯吟">
+<meta property="og:description" content="leetcode contest 528本周的题目确实比较水的题目，但是还算是正常难度的题目。 Q1. 统计一致子数组数目 I给你一个整数数组 nums。 如果一个子数组中所有元素的 按位与 运算结果等于该子数组的 最小值 ，则称该子数组为 一致子数组 。 返回 nums 中 一致子数组 的个数。 子数组 是数组中一个连续、非空的元素序列。 示例 1： 输入： nums &#x3D; [5,3,1,2] 输">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://assets.leetcode.com/uploads/2026/10/10/ex1_ok.gif">
+<meta property="og:image" content="https://assets.leetcode.com/uploads/2026/10/07/ex2_fix.png">
+<meta property="og:image" content="https://assets.leetcode.com/uploads/2026/10/07/ex3.png">
+<meta property="og:image" content="https://raw.githubusercontent.com/mike-box/pic/main/qrcode_for_gh_f998262ac369_344.jpg">
+<meta property="article:published_time" content="2026-12-31T09:57:29.355Z">
+<meta property="article:modified_time" content="2026-12-31T09:57:29.355Z">
+<meta property="article:author" content="Mike Meng">
+<meta property="article:tag" content="力扣周赛赛">
+<meta property="article:tag" content="题解">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://assets.leetcode.com/uploads/2026/10/10/ex1_ok.gif">
+  
+  
+  
+  <title>leetcode biweekly contest 528 - 且听疯吟</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>Home</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>Archives</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Categories</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>Tags</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>About</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>Home</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>Archives</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Categories</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>Tags</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>About</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>Search</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="Light"
+               data-label-dark="Dark">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">Dark</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="leetcode biweekly contest 528"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-31 17:57" pubdate>
+          December 31, 2026 pm
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          11k words
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          90 mins
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">leetcode biweekly contest 528</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="leetcode-contest-528"><a href="#leetcode-contest-528" class="headerlink" title="leetcode contest 528"></a>leetcode contest 528</h2><p>本周的题目确实比较水的题目，但是还算是正常难度的题目。</p>
+<h3 id="Q1-统计一致子数组数目-I"><a href="#Q1-统计一致子数组数目-I" class="headerlink" title="Q1. 统计一致子数组数目 I"></a><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-528/problems/count-consistent-subarrays-i/">Q1. 统计一致子数组数目 I</a></h3><p>给你一个整数数组 <code>nums</code>。</p>
+<p>如果一个子数组中所有元素的 <strong>按位与</strong> 运算结果等于该子数组的 <strong>最小值</strong> ，则称该子数组为 <strong>一致子数组</strong> 。</p>
+<p>返回 <code>nums</code> 中 <strong>一致子数组</strong> 的个数。</p>
+<p><strong>子数组</strong> 是数组中一个连续、非空的元素序列。</p>
+<p><strong>示例 1：</strong></p>
+<p><strong>输入：</strong> nums = [5,3,1,2]</p>
+<p><strong>输出：</strong> 6</p>
+<p><strong>解释：</strong></p>
+<p>以下子数组是一致子数组：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>子数组</th>
+<th>包含的值</th>
+<th>按位与</th>
+<th>最小值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nums[0..0]</td>
+<td>[5]</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>nums[1..1]</td>
+<td>[3]</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>nums[2..2]</td>
+<td>[1]</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>nums[3..3]</td>
+<td>[2]</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>nums[1..2]</td>
+<td>[3, 1]</td>
+<td>3 &amp; 1 = 1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>nums[0..2]</td>
+<td>[5, 3, 1]</td>
+<td>5 &amp; 3 &amp; 1 = 1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>因此，一致子数组的个数为 6。</p>
+<p><strong>示例 2：</strong></p>
+<p><strong>输入：</strong> nums = [1,1,1]</p>
+<p><strong>输出：</strong> 6</p>
+<p><strong>解释：</strong></p>
+<p>对于每个子数组，其按位与运算结果和最小值均等于 1。因此，答案为 6。</p>
+<p><strong>示例 3：</strong></p>
+<p><strong>输入：</strong> nums = [0]</p>
+<p><strong>输出：</strong> 1</p>
+<p><strong>解释：</strong></p>
+<p>唯一的子数组是 <code>[0]</code>，其按位与运算结果和最小值均为 0。因此，答案为 1。</p>
+<p><strong>提示：</strong></p>
+<ul>
+<li><code>1 &lt;= nums.length &lt;= 100</code></li>
+<li><code>0 &lt;= nums[i] &lt;= 100</code></li>
+</ul>
+<h4 id="地址"><a href="#地址" class="headerlink" title="地址"></a>地址</h4><p><a target="_blank" rel="noopener" href="https://leetcode.com/contest/weekly-contest-528/problems/count-consistent-subarrays-i/submissions/2201598982/">https://leetcode.com/contest/weekly-contest-528/problems/count-consistent-subarrays-i/submissions/2201598982/</a></p>
+<h4 id="题意"><a href="#题意" class="headerlink" title="题意"></a>题意</h4><pre><code class="hljs">模拟
+</code></pre><h4 id="思路"><a href="#思路" class="headerlink" title="思路"></a>思路</h4><ol>
+<li>枚举所有可能的子数组即可, 找到最小值即可。</li>
+<li>复杂度分析：</li>
+</ol>
+<ul>
+<li>时间复杂度：$O(n^2)$。</li>
+<li>空间复杂度：$O(1)$。</li>
+</ul>
+<h4 id="代码"><a href="#代码" class="headerlink" title="代码"></a>代码</h4><figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs C++"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br><span class="hljs-keyword">public</span>:<br>    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">countConsistent</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; nums)</span> </span>&#123;<br>        <span class="hljs-type">int</span> n = nums.<span class="hljs-built_in">size</span>();<br>        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;<br>            <span class="hljs-type">int</span> val = nums[i];<br>            <span class="hljs-type">int</span> minVal = nums[i];<br>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i; j &lt; n; j++) &#123;<br>                minVal = <span class="hljs-built_in">min</span>(minVal, nums[j]);<br>                val &amp;= nums[j];<br>                <span class="hljs-keyword">if</span> (val == minVal) &#123;<br>                    ans++;<br>                &#125;<br>            &#125;<br>        &#125;<br><br>        <span class="hljs-keyword">return</span> ans;<br>    &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+<h3 id="Q2-Maximize-Score-After-Zeroing-Subtrees"><a href="#Q2-Maximize-Score-After-Zeroing-Subtrees" class="headerlink" title="Q2. Maximize Score After Zeroing Subtrees"></a><a target="_blank" rel="noopener" href="https://leetcode.com/contest/weekly-contest-528/problems/maximize-score-after-zeroing-subtrees/">Q2. Maximize Score After Zeroing Subtrees</a></h3><p>You are given an integer array <code>parent</code> of length <code>n</code> representing a rooted tree with nodes labeled from 0 to <code>n - 1</code>, where <code>parent[i]</code> denotes the parent of node <code>i</code>. The tree is rooted at node 0, so <code>parent[0] = -1</code>.</p>
+<p>You are also given two integer arrays <code>op</code> and <code>score</code>, both of length <code>n</code>, where <code>op[i]</code> determines the operation allowed at node <code>i</code>, and <code>score[i]</code> represents its score.</p>
+<p>You need to process each <strong>non-leaf</strong> node <code>i</code> according to the following rules:</p>
+<ul>
+<li>If <code>op[i] = 0</code>, you can choose <strong>at most</strong> one child of node <code>i</code> and set the scores of all nodes in that child’s subtree to 0.</li>
+<li>If <code>op[i] = 1</code>, you must choose <strong>exactly</strong> one child of node <code>i</code> and set the scores of all nodes in that child’s subtree to 0.</li>
+</ul>
+<p>Each non-leaf node must be processed exactly once. You may process the nodes in any order.</p>
+<p>Return the <strong>maximum possible sum</strong> of the scores after performing the operations.</p>
+<p><strong>Example 1:</strong></p>
+<p><img src="https://assets.leetcode.com/uploads/2026/10/10/ex1_ok.gif" srcset="/img/loading.gif" lazyload alt="img"></p>
+<p><strong>Input:</strong> parent = [-1,0,0,0,1,2,3,3], op = [1,1,0,0,1,1,0,1], score = [5,6,1,2,3,2,3,-3]</p>
+<p><strong>Output:</strong> 16</p>
+<p><strong>Explanation:</strong></p>
+<p>One optimal way is to process the nodes in the following order:</p>
+<ul>
+<li>Nodes 4, 5, 6, and 7<strong>:</strong> They are leaf nodes, so no operations are performed on them.</li>
+<li>Node 1<strong>:</strong> Since <code>op[1] = 1</code>, we must select one of its children. Choose node 4, setting the scores of all nodes in its subtree (node 4) to 0.</li>
+<li>Node 2: Since <code>op[2] = 0</code>, we may choose a child or do nothing. For this node, we do nothing.</li>
+<li>Node 3: Since <code>op[3] = 0</code>, we may choose a child or do nothing. Choose node 7, setting the scores of all nodes in its subtree (node 7) to 0.</li>
+<li>Node 0: Since <code>op[0] = 1</code>, we must select one of its children. Choose node 2, setting the scores of all nodes in its subtree (nodes 2 and 5) to 0.</li>
+</ul>
+<p>After performing these operations, the scores are <code>[5, 6, 0, 2, 0, 0, 3, 0]</code>, giving a total sum of 16.</p>
+<p>No valid sequence of operations can produce a larger sum. Therefore, the answer is 16.</p>
+<p><strong>Example 2:</strong></p>
+<p><img src="https://assets.leetcode.com/uploads/2026/10/07/ex2_fix.png" srcset="/img/loading.gif" lazyload alt="img"></p>
+<p><strong>Input:</strong> parent = [-1,0,0], op = [0,0,0], score = [1,2,3]</p>
+<p><strong>Output:</strong> 6</p>
+<p><strong>Explanation:</strong></p>
+<ul>
+<li>We only need to process node 0, since node 1 and node 2 are leaves.</li>
+<li>Since <code>op[0] = 0</code>, we can choose to do nothing.</li>
+<li>Therefore, all scores are preserved, giving the maximum possible sum of 6.</li>
+</ul>
+<p><strong>Example 3:</strong></p>
+<p><img src="https://assets.leetcode.com/uploads/2026/10/07/ex3.png" srcset="/img/loading.gif" lazyload alt="img"></p>
+<p><strong>Input:</strong> parent = [-1], op = [1], score = [-10]</p>
+<p><strong>Output:</strong> -10</p>
+<p><strong>Explanation:</strong></p>
+<ul>
+<li>The only node in the tree is a leaf, so we can’t process any node.</li>
+<li>Therefore, the maximum possible score sum is -10.</li>
+</ul>
+<p><strong>Constraints:</strong></p>
+<ul>
+<li><code>1 &lt;= n &lt;= 105</code></li>
+<li><code>n == parent.length == op.length == score.length</code></li>
+<li><code>parent[0] == -1</code></li>
+<li><code>0 &lt;= parent[i] &lt;= n - 1</code> for all <code>i</code> in <code>[1, n - 1]</code></li>
+<li><code>0 &lt;= op[i] &lt;= 1</code></li>
+<li><code>-104 &lt;= score[i] &lt;= 104</code></li>
+<li>The input is generated such that the array <code>parent</code> represents a valid tree rooted at node 0.</li>
+</ul>
+<h3 id="地址-1"><a href="#地址-1" class="headerlink" title="地址"></a>地址</h3><p><a target="_blank" rel="noopener" href="https://leetcode.com/contest/weekly-contest-528/problems/maximize-score-after-zeroing-subtrees/description/">https://leetcode.com/contest/weekly-contest-528/problems/maximize-score-after-zeroing-subtrees/description/</a></p>
+<h4 id="题意-1"><a href="#题意-1" class="headerlink" title="题意"></a>题意</h4><pre><code class="hljs">树上动态规划
+</code></pre><h4 id="思路-1"><a href="#思路-1" class="headerlink" title="思路"></a>思路</h4><ol>
+<li>题目本质为动态规划，我们设 $f[v]$ 表示以 $v$ 为根节点的子树的和，此时我们可以得到如下递推公式：<ul>
+<li>如果 $v$ 为叶子节点，此时 $f[v] = score[v]$;</li>
+<li>如果满足 $op[v] = 1$，此时我们必须将树的节点和设置为 $0$，此时按照贪心算法，我们应该将最小的子树和设置为 $0$，此时 $f[v] = score[v] + total - minSum$, 其中 $total$ 表示所有子树的节点和，$minSum$ 表示最小的子树和；</li>
+<li>如果满足 $op[v] = 0$，此时我们可以将每个子树的节点和设置为 $0$，此时按照贪心算法，我们应该将最小的子树和设置为 $0$，此时如果最小子树和小于 $0$，则此时我们需要将去减去，否则不需要去掉，其中 $total$ 表示所有子树的节点和，$minSum$ 表示最小的子树和,此时可以得到递推公式： $f[v] = score[v] + total - \min(0, minSum)$;</li>
+</ul>
+</li>
+<li>复杂度分析：</li>
+</ol>
+<ul>
+<li>时间复杂度：$O(n)$，其中 $n$  表示给定的数组的长度。</li>
+<li>空间复杂度：$O(n)$,  其中 $n$  表示给定的数组的长度。</li>
+</ul>
+<h4 id="代码-1"><a href="#代码-1" class="headerlink" title="代码"></a>代码</h4><figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><code class="hljs c++"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br><span class="hljs-keyword">public</span>:<br>    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">maxScore</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; parent, vector&lt;<span class="hljs-type">int</span>&gt;&amp; op, vector&lt;<span class="hljs-type">int</span>&gt;&amp; score)</span> </span>&#123;<br>        <span class="hljs-type">int</span> n = parent.<span class="hljs-built_in">size</span>();<br>        vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">graph</span>(n);<br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;<br>            <span class="hljs-type">int</span> p = parent[i];<br>            <span class="hljs-keyword">if</span> (p &gt;= <span class="hljs-number">0</span>) &#123;<br>                graph[p].<span class="hljs-built_in">emplace_back</span>(i);<br>            &#125;<br>        &#125;<br><br>        <span class="hljs-function">vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; <span class="hljs-title">f</span><span class="hljs-params">(n)</span></span>;<br><br>        function&lt;<span class="hljs-type">void</span>(<span class="hljs-type">int</span>)&gt; dfs = [&amp;](<span class="hljs-type">int</span> u) &#123;<br>            <span class="hljs-type">long</span> <span class="hljs-type">long</span> sum = <span class="hljs-number">0</span>;<br>            <span class="hljs-type">long</span> <span class="hljs-type">long</span> minSum = LLONG_MAX;<br>            <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : graph[u]) &#123;<br>                <span class="hljs-built_in">dfs</span>(v);<br>                sum += f[v];<br>                minSum = <span class="hljs-built_in">min</span>(minSum, f[v]);<br>            &#125;<br><br>            <span class="hljs-comment">// 叶子节点</span><br>            <span class="hljs-keyword">if</span> (graph[u].<span class="hljs-built_in">size</span>() == <span class="hljs-number">0</span>) &#123;<br>                f[u] = score[u];<br>            &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (op[u] == <span class="hljs-number">1</span>) &#123;<br>                f[u] = score[u] + sum - minSum;<br>            &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (op[u] == <span class="hljs-number">0</span>) &#123;<br>                f[u] = score[u] + sum - <span class="hljs-built_in">min</span>(<span class="hljs-number">0LL</span>, minSum);<br>            &#125;<br>        &#125;;<br><br>        <span class="hljs-built_in">dfs</span>(<span class="hljs-number">0</span>);<br>        <span class="hljs-keyword">return</span> f[<span class="hljs-number">0</span>];<br>    &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+<hr>
+<h3 id="Q3-Game-of-Divisible-Sums"><a href="#Q3-Game-of-Divisible-Sums" class="headerlink" title="Q3. Game of Divisible Sums"></a><a target="_blank" rel="noopener" href="https://leetcode.com/contest/weekly-contest-528/problems/game-of-divisible-sums/">Q3. Game of Divisible Sums</a></h3><p>Alice and Bob are playing a game with an integer array <code>nums</code>. Alice goes first.</p>
+<p>On each turn, the current player takes and removes either the <strong>leftmost element</strong> or, if at least two elements remain, the <strong>two leftmost elements</strong>.</p>
+<p>The <strong>sum</strong> of the elements taken in that turn determines who plays next:</p>
+<ul>
+<li>If the sum is divisible by 3, the other player plays next.</li>
+<li>Otherwise, the same player plays again.</li>
+</ul>
+<p>The <strong>score</strong> of a player is the sum of the values of all elements that player takes.</p>
+<p>Both players play optimally, with each player trying to <strong>maximize</strong> their own score.</p>
+<p>The game ends when all elements have been taken.</p>
+<p>Return Alice’s score <strong>minus</strong> Bob’s score.</p>
+<p><strong>Example 1:</strong></p>
+<p><strong>Input:</strong> nums = [3,6,4]</p>
+<p><strong>Output:</strong> 5</p>
+<p><strong>Explanation:</strong></p>
+<p>One sequence of optimal turns is as follows:</p>
+<ol>
+<li>Alice takes the two leftmost elements. Their sum is <code>3 + 6 = 9</code>, which is divisible by 3, so Bob plays next. Alice’s score is now 9, and the remaining array is <code>[4]</code>.</li>
+<li>Bob takes the only remaining element. His score is 4, and the game ends.</li>
+</ol>
+<p>Alice’s score minus Bob’s score is <code>9 - 4 = 5</code>, so the answer is 5.</p>
+<p><strong>Example 2:</strong></p>
+<p><strong>Input:</strong> nums = [6,1,2,1,2]</p>
+<p><strong>Output:</strong> 12</p>
+<p><strong>Explanation:</strong></p>
+<p>One sequence of optimal turns is as follows:</p>
+<ol>
+<li>Alice takes the two leftmost elements. Their sum is <code>6 + 1 = 7</code>, which is not divisible by 3, so Alice plays again. Her score is now 7, and the remaining array is <code>[2, 1, 2]</code>.</li>
+<li>Alice takes the leftmost element. Its value is 2, which is not divisible by 3, so Alice plays again. Her score is now <code>7 + 2 = 9</code>, and the remaining array is <code>[1, 2]</code>.</li>
+<li>Alice takes both remaining elements. Her score is now <code>9 + 1 + 2 = 12</code>, and the game ends.</li>
+</ol>
+<p>Bob takes no elements, so his score is 0. Alice’s score minus Bob’s score is <code>12 - 0 = 12</code>, so the answer is 12.</p>
+<p><strong>Example 3:</strong></p>
+<p><strong>Input:</strong> nums = [3,3,4,5]</p>
+<p><strong>Output:</strong> -3</p>
+<p><strong>Explanation:</strong></p>
+<p>One sequence of optimal turns is as follows:</p>
+<ol>
+<li>Alice takes the two leftmost elements. Their sum is <code>3 + 3 = 6</code>, which is divisible by 3, so Bob plays next. Alice’s score is now 6, and the remaining array is <code>[4, 5]</code>.</li>
+<li>Bob takes both remaining elements. His score is <code>4 + 5 = 9</code>, and the game ends.</li>
+</ol>
+<p>Alice’s score minus Bob’s score is <code>6 - 9 = -3</code>, so the answer is -3.</p>
+<p><strong>Constraints:</strong></p>
+<ul>
+<li><code>1 &lt;= nums.length &lt;= 105</code></li>
+<li><code>1 &lt;= nums[i] &lt;= 109</code></li>
+</ul>
+<h3 id="地址-2"><a href="#地址-2" class="headerlink" title="地址"></a>地址</h3><p><a target="_blank" rel="noopener" href="https://leetcode.com/contest/weekly-contest-528/problems/game-of-divisible-sums/description/">https://leetcode.com/contest/weekly-contest-528/problems/game-of-divisible-sums/description/</a></p>
+<h4 id="题意-2"><a href="#题意-2" class="headerlink" title="题意"></a>题意</h4><figure class="highlight"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs">动态规划<br></code></pre></td></tr></table></figure>
+<h4 id="思路-2"><a href="#思路-2" class="headerlink" title="思路"></a>思路</h4><ol>
+<li>标准的动态规划题目，设 $f[i]$ 表示子数组 $nums[i,\cdots,n-1]$ 时由 $Alice$ 与 $Bob$ 的时候的最大得分之差，此时我们可以得到递推关系如下：<ul>
+<li>$Alice$ 取 $1$ 个元素：<ul>
+<li>如果 $nums[i] \bmod 3 = 0$ 时：此时 $Alice$ 会取走 $nums[i]$，剩余的子数组 $nums[i+1,\cdots,n-1]$ 由 $Bob$ 先手取，剩余数组的最大得分之差为 $f[i+1]$，此时按照最优选择得分之差即为 $nums[i] - f[i+1]$；<ul>
+<li>最大得分之差即为: $f[i] = \max(f[i], nums[i] - f[i+1])$；</li>
+</ul>
+</li>
+<li>如果 $nums[i] \bmod 3 \neq 0$ 时：此时 $Alice$ 会取走 $nums[i]$，剩余的子数组 $nums[i+1,\cdots,n-1]$ 继续由 $Alice$ 先手取, 剩余数组的最大得分之差为 $f[i+1]$，此时按照最优选择得分之差即为 $nums[i] + f[i+1]$；<ul>
+<li>最大得分之差即为: $f[i] = \max(f[i],nums[i] - f[i+1])$；</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>$Alice$ 取 $2$ 个元素：<ul>
+<li>如果 $(nums[i] + nums[i+1]) \bmod 3 = 0$ 时：此时 $Alice$ 会取走 $nums[i] + nums[i+1]$，剩余的子数组 $nums[i+2,\cdots,n-1]$ 由 $Bob$ 先手取，剩余数组的最大得分之差为 $f[i+2]$，此时按照最优选择得分之差即为 $nums[i] + nums[i+1] - f[i+2]$；<ul>
+<li>最大得分之差即为: $f[i] = \max(f[i], nums[i] + nums[i+1] - f[i+2])$；</li>
+</ul>
+</li>
+<li>如果 $(nums[i] + nums[i+1]) \bmod 3 \neq 0$ 时：此时 $Alice$ 会取走 $nums[i] + nums[i+1]$，剩余的子数组 $nums[i+2,\cdots,n-1]$ 继续由 $Alice$ 先手取, 剩余数组的最大得分之差为 $f[i+2]$，此时按照最优选择得分之差即为 $nums[i] + nums[i+1] + f[i+2]$；<ul>
+<li>最大得分之差即为: $f[i] = \max(f[i], nums[i] + nums[i+1] + f[i+2])$；</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>复杂度分析：</li>
+</ol>
+<ul>
+<li>时间复杂度：$𝑂(n)$，其中 $n$ 表示给定数组的长度；</li>
+<li>空间复杂度：$𝑂(n)$，其中 $n$ 表示给定数组的长度；</li>
+</ul>
+<h4 id="代码-2"><a href="#代码-2" class="headerlink" title="代码"></a>代码</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br>public:<br>    long long maxDifference(vector&lt;<span class="hljs-built_in">int</span>&gt;&amp; nums) &#123;<br>        <span class="hljs-built_in">int</span> n = nums.<span class="hljs-title function_ invoke__">size</span>();<br>        <span class="hljs-keyword">if</span> (n == <span class="hljs-number">1</span>) &#123;<br>            <span class="hljs-keyword">return</span> nums[<span class="hljs-number">0</span>];<br>        &#125;<br>        <br>        vector&lt;long long&gt; f(n, LLONG_MIN);<br>        f[n - <span class="hljs-number">1</span>] = nums[n - <span class="hljs-number">1</span>];<br>        f[n - <span class="hljs-number">2</span>] = nums[n - <span class="hljs-number">1</span>] + nums[n - <span class="hljs-number">2</span>];<br>        <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = n - <span class="hljs-number">3</span>; i &gt;= <span class="hljs-number">0</span>; i--) &#123;<br>            // 取 <span class="hljs-number">1</span> 个元素<br>            <span class="hljs-keyword">if</span> (nums[i] % <span class="hljs-number">3</span> == <span class="hljs-number">0</span>) &#123;<br>                f[i] = <span class="hljs-built_in">max</span>(f[i], nums[i] - f[i + <span class="hljs-number">1</span>]);<br>            &#125; <span class="hljs-keyword">else</span> &#123;<br>                f[i] = <span class="hljs-built_in">max</span>(f[i], nums[i] + f[i + <span class="hljs-number">1</span>]);<br>            &#125;<br>            // 取 <span class="hljs-number">2</span> 个元素<br>            <span class="hljs-built_in">int</span> total = nums[i] + nums[i + <span class="hljs-number">1</span>];<br>            <span class="hljs-keyword">if</span> (total % <span class="hljs-number">3</span> == <span class="hljs-number">0</span>) &#123;<br>                f[i] = <span class="hljs-built_in">max</span>(f[i], total - f[i + <span class="hljs-number">2</span>]);<br>            &#125; <span class="hljs-keyword">else</span> &#123;<br>                f[i] = <span class="hljs-built_in">max</span>(f[i], total + f[i + <span class="hljs-number">2</span>]);<br>            &#125;<br>        &#125;<br><br>        <span class="hljs-keyword">return</span> f[<span class="hljs-number">0</span>];<br>    &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+<h3 id="Q4-Count-Consistent-Subarrays-II"><a href="#Q4-Count-Consistent-Subarrays-II" class="headerlink" title="Q4. Count Consistent Subarrays II"></a><a target="_blank" rel="noopener" href="https://leetcode.com/contest/weekly-contest-528/problems/count-consistent-subarrays-ii/">Q4. Count Consistent Subarrays II</a></h3><p>You are given an integer array <code>nums</code>.</p>
+<p>A subarray is called <strong>consistent</strong> if the <strong>bitwise AND</strong> of all its elements is equal to the <strong>minimum</strong> value of the subarray.</p>
+<p>Return the number of <strong>consistent subarrays</strong> in <code>nums</code>.</p>
+<p><strong>Example 1:</strong></p>
+<p><strong>Input:</strong> nums = [5,3,1,2]</p>
+<p><strong>Output:</strong> 6</p>
+<p><strong>Explanation:</strong></p>
+<p>The following subarrays are consistent:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Subarray</th>
+<th>Values</th>
+<th>Bitwise AND</th>
+<th>Minimum Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nums[0..0]</td>
+<td>[5]</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>nums[1..1]</td>
+<td>[3]</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>nums[2..2]</td>
+<td>[1]</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>nums[3..3]</td>
+<td>[2]</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>nums[1..2]</td>
+<td>[3, 1]</td>
+<td>3 AND 1 = 1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>nums[0..2]</td>
+<td>[5, 3, 1]</td>
+<td>5 AND 3 AND 1 = 1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Therefore, the number of consistent subarrays is 6.</p>
+<p><strong>Example 2:</strong></p>
+<p><strong>Input:</strong> nums = [1,1,1]</p>
+<p><strong>Output:</strong> 6</p>
+<p><strong>Explanation:</strong></p>
+<p>For every subarray, both the bitwise AND and the minimum value are equal to 1. Therefore, the answer is 6.</p>
+<p><strong>Example 3:</strong></p>
+<p><strong>Input:</strong> nums = [0]</p>
+<p><strong>Output:</strong> 1</p>
+<p><strong>Explanation:</strong></p>
+<p>The only subarray is <code>[0]</code>, whose bitwise AND and minimum value are both 0. Therefore, the answer is 1.</p>
+<p><strong>Constraints:</strong></p>
+<ul>
+<li><code>1 &lt;= nums.length &lt;= 2 * 105</code></li>
+<li><code>0 &lt;= nums[i] &lt;= 106</code></li>
+</ul>
+<h3 id="地址-3"><a href="#地址-3" class="headerlink" title="地址"></a>地址</h3><p><a target="_blank" rel="noopener" href="https://leetcode.com/contest/weekly-contest-528/problems/count-consistent-subarrays-ii/">https://leetcode.com/contest/weekly-contest-528/problems/count-consistent-subarrays-ii/</a></p>
+<h3 id="题意-3"><a href="#题意-3" class="headerlink" title="题意"></a>题意</h3><blockquote>
+<p> 单调栈，贪心</p>
+</blockquote>
+<h4 id="思路-3"><a href="#思路-3" class="headerlink" title="思路"></a>思路</h4><ol>
+<li>假设以 $nums[i]$ 为子数组与的最小值，此时我们需要探讨其边界 $[l,r]$，此时需要满足两点：<ul>
+<li>在索引区间内 $[l_1,r_2]$ 中 $nums[i]$ 一定为最小值，我们可以用单调栈很容易求出以 $nums[i]$ 为最小值的左右区间；</li>
+<li>在索引区间内 $[l_2,r_2]$ 中 $nums[i]$ 与所有元素的值取与操作时，结果一定为 $nums[i]$，这就要求在子数组区间 $[l_2,r_2]$ 中，此时 $nums[i]$ 为 $1$ 位中，区间 $[l_2,r_2]$ 中的所有元素该位也均为 $1$；</li>
+<li>此时总的区间即为 $[l = \max(l_1,l_2),r = \min(r_1,r_2)]$，为了防止重复计算，我们在用单调栈取区间时，保持左闭右开；</li>
+<li>此时以 $nums[i]$ 为最小值的子数组数目即为：$(i-l + 1) \times(r - i + 1)$;</li>
+</ul>
+</li>
+<li>复杂度分析：</li>
+</ol>
+<ul>
+<li>时间复杂度：$𝑂(n \log U)$，其中 $n$ 表示给定的数组的长度，$U$ 表示给定数组的最大元素.</li>
+<li>空间复杂度：$𝑂(n \log U)$，其中 $n$ 表示给定的数组的长度，$U$ 表示给定数组的最大元素.</li>
+</ul>
+<h4 id="代码-3"><a href="#代码-3" class="headerlink" title="代码"></a>代码</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br>public:<br>    long long countConsistent(vector&lt;<span class="hljs-built_in">int</span>&gt;&amp; nums) &#123;<br>        <span class="hljs-built_in">int</span> n = nums.<span class="hljs-title function_ invoke__">size</span>();<br>        stack&lt;<span class="hljs-built_in">int</span>&gt; st;<br>        vector&lt;<span class="hljs-built_in">int</span>&gt; L(n), R(n);<br><br>        // 左边严格小于 nums[i]<br>        <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;<br>            <span class="hljs-keyword">while</span> (!st.<span class="hljs-title function_ invoke__">empty</span>() &amp;&amp; nums[st.<span class="hljs-title function_ invoke__">top</span>()] &gt;= nums[i]) &#123;<br>                st.<span class="hljs-title function_ invoke__">pop</span>();<br>            &#125;    <br>            L[i] = st.<span class="hljs-title function_ invoke__">empty</span>() ? <span class="hljs-number">0</span> : st.<span class="hljs-title function_ invoke__">top</span>() + <span class="hljs-number">1</span>;<br>            st.<span class="hljs-title function_ invoke__">push</span>(i);<br>        &#125;<br><br>        <span class="hljs-keyword">while</span> (!st.<span class="hljs-title function_ invoke__">empty</span>()) &#123;<br>            st.<span class="hljs-title function_ invoke__">pop</span>();<br>        &#125;<br>        // 右边小于等于 nums[i]<br>        <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = n - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; i--) &#123;<br>            <span class="hljs-keyword">while</span> (!st.<span class="hljs-title function_ invoke__">empty</span>() &amp;&amp; nums[st.<span class="hljs-title function_ invoke__">top</span>()] &gt; nums[i]) &#123;<br>                st.<span class="hljs-title function_ invoke__">pop</span>();<br>            &#125;<br>            R[i] = st.<span class="hljs-title function_ invoke__">empty</span>() ? n - <span class="hljs-number">1</span> : st.<span class="hljs-title function_ invoke__">top</span>() - <span class="hljs-number">1</span>;<br>            st.<span class="hljs-title function_ invoke__">push</span>(i);<br>        &#125;<br><br>        <span class="hljs-built_in">int</span> MAX_BITS = <span class="hljs-number">20</span>;<br>        vector&lt;<span class="hljs-built_in">int</span>&gt; LL(n), RR(n, n - <span class="hljs-number">1</span>);<br>        vector&lt;<span class="hljs-built_in">int</span>&gt; lastZero(MAX_BITS, -<span class="hljs-number">1</span>);<br>        <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;<br>            <span class="hljs-built_in">int</span> m = nums[i];<br>            <span class="hljs-built_in">int</span> mx = -<span class="hljs-number">1</span>;<br>            <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> b = <span class="hljs-number">0</span>; b &lt; MAX_BITS; b++) &#123;<br>                <span class="hljs-keyword">if</span> ((m &gt;&gt; b) &amp; <span class="hljs-number">1</span>) &#123;<br>                    mx = <span class="hljs-built_in">max</span>(mx, lastZero[b]);<br>                &#125; <br>            &#125;<br>            LL[i] = mx + <span class="hljs-number">1</span>;<br>            <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> b = <span class="hljs-number">0</span>; b &lt; MAX_BITS; b++) &#123;<br>                <span class="hljs-keyword">if</span> (((m &gt;&gt; b) &amp; <span class="hljs-number">1</span>) == <span class="hljs-number">0</span>) &#123;<br>                    lastZero[b] = i;<br>                &#125; <br>            &#125;<br>        &#125;<br><br>        vector&lt;<span class="hljs-built_in">int</span>&gt; nextZero(MAX_BITS, n);<br>        <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = n - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; i--) &#123;<br>            <span class="hljs-built_in">int</span> m = nums[i];<br>            <span class="hljs-built_in">int</span> mn = n;<br>            <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> b = <span class="hljs-number">0</span>; b &lt; MAX_BITS; b++) &#123;<br>                <span class="hljs-keyword">if</span> ((m &gt;&gt; b) &amp; <span class="hljs-number">1</span>) &#123;<br>                    mn = <span class="hljs-built_in">min</span>(mn, nextZero[b]);<br>                &#125; <br>            &#125;<br>            RR[i] = mn - <span class="hljs-number">1</span>;<br>            <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> b = <span class="hljs-number">0</span>; b &lt; MAX_BITS; b++) &#123;<br>                <span class="hljs-keyword">if</span> (((m &gt;&gt; b) &amp; <span class="hljs-number">1</span>) == <span class="hljs-number">0</span>) &#123;<br>                    nextZero[b] = i;<br>                &#125; <br>            &#125;<br>        &#125;<br><br>        long long ans = <span class="hljs-number">0</span>;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;<br>            <span class="hljs-built_in">int</span> left = <span class="hljs-built_in">max</span>(L[i], LL[i]);<br>            <span class="hljs-built_in">int</span> right = <span class="hljs-built_in">min</span>(R[i], RR[i]);<br>            ans += 1LL * (i - left + <span class="hljs-number">1</span>) * (right - i + <span class="hljs-number">1</span>);<br>        &#125;<br><br>        <span class="hljs-keyword">return</span> ans;<br>    &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+<p>欢迎关注和打赏，感谢支持！</p>
+<ul>
+<li><p>关注我的博客: <a target="_blank" rel="noopener" href="https://mike-box.github.io/">https://mike-box.github.io/</a></p>
+</li>
+<li><p>关注我的知乎：<a target="_blank" rel="noopener" href="https://www.zhihu.com/people/da-hua-niu">https://www.zhihu.com/people/da-hua-niu</a></p>
+</li>
+<li><p>关注我的微信公众号: 哪些奋斗者</p>
+<p><img src="https://raw.githubusercontent.com/mike-box/pic/main/qrcode_for_gh_f998262ac369_344.jpg" srcset="/img/loading.gif" lazyload alt=""></p>
+</li>
+</ul>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B/" class="category-chain-item">力扣周赛</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E9%A2%98%E8%A7%A3/" class="print-no-link">#题解</a>
+      
+        <a href="/tags/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B%E8%B5%9B/" class="print-no-link">#力扣周赛赛</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>leetcode biweekly contest 528</div>
+      <div>http://example.com/2026/12/31/力扣周赛题解/240/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>Author</div>
+          <div>Mike Meng</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Posted on</div>
+          <div>December 31, 2026</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>Licensed under</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - Attribution">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/31/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B%E9%A2%98%E8%A7%A3/238/" title="leetcode biweekly contest 524">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">leetcode biweekly contest 524</span>
+                        <span class="visible-mobile">Previous</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/31/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B%E9%A2%98%E8%A7%A3/239/" title="leetcode biweekly contest 526">
+                        <span class="hidden-mobile">leetcode biweekly contest 526</span>
+                        <span class="visible-mobile">Next</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>Table of Contents</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
+  </noscript>
+</body>
+</html>

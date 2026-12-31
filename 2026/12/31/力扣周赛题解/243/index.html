@@ -1,0 +1,1306 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Mike Meng">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="leetcode contest 531本周的题目确实比较水的题目，但是还算是正常难度的题目。 Q1. K 步数组模拟给你一个长度为 n 的整数数组 nums 和一个整数 k。 初始时，updated 是 nums 的一个副本。 每一步都根据 nums 修改 updated。对于每个下标 i，分别应用以下规则：  如果 i &gt; 0 且 nums[i] &gt; nums[i - 1]，则将">
+<meta property="og:type" content="article">
+<meta property="og:title" content="leetcode biweekly contest 531">
+<meta property="og:url" content="http://example.com/2026/12/31/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B%E9%A2%98%E8%A7%A3/243/index.html">
+<meta property="og:site_name" content="且听疯吟">
+<meta property="og:description" content="leetcode contest 531本周的题目确实比较水的题目，但是还算是正常难度的题目。 Q1. K 步数组模拟给你一个长度为 n 的整数数组 nums 和一个整数 k。 初始时，updated 是 nums 的一个副本。 每一步都根据 nums 修改 updated。对于每个下标 i，分别应用以下规则：  如果 i &gt; 0 且 nums[i] &gt; nums[i - 1]，则将">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://assets.leetcode.com/uploads/2026/12/03/4803_1_fix3.png">
+<meta property="og:image" content="https://assets.leetcode.com/uploads/2026/12/03/4803_2_fix.png">
+<meta property="og:image" content="https://raw.githubusercontent.com/mike-box/pic/main/qrcode_for_gh_f998262ac369_344.jpg">
+<meta property="article:published_time" content="2026-12-31T09:57:29.355Z">
+<meta property="article:modified_time" content="2026-12-31T09:57:29.355Z">
+<meta property="article:author" content="Mike Meng">
+<meta property="article:tag" content="力扣周赛赛">
+<meta property="article:tag" content="题解">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://assets.leetcode.com/uploads/2026/12/03/4803_1_fix3.png">
+  
+  
+  
+  <title>leetcode biweekly contest 531 - 且听疯吟</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>Home</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>Archives</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Categories</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>Tags</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>About</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>Home</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>Archives</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Categories</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>Tags</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>About</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>Search</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="Light"
+               data-label-dark="Dark">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">Dark</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="leetcode biweekly contest 531"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-31 17:57" pubdate>
+          December 31, 2026 pm
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          10k words
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          87 mins
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">leetcode biweekly contest 531</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="leetcode-contest-531"><a href="#leetcode-contest-531" class="headerlink" title="leetcode contest 531"></a>leetcode contest 531</h2><p>本周的题目确实比较水的题目，但是还算是正常难度的题目。</p>
+<h3 id="Q1-K-步数组模拟"><a href="#Q1-K-步数组模拟" class="headerlink" title="Q1. K 步数组模拟"></a><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-531/problems/k-step-array-simulation/">Q1. K 步数组模拟</a></h3><p>给你一个长度为 <code>n</code> 的整数数组 <code>nums</code> 和一个整数 <code>k</code>。</p>
+<p>初始时，<code>updated</code> 是 <code>nums</code> 的一个副本。</p>
+<p>每一步都根据 <code>nums</code> 修改 <code>updated</code>。对于每个下标 <code>i</code>，分别应用以下规则：</p>
+<ul>
+<li>如果 <code>i &gt; 0</code> 且 <code>nums[i] &gt; nums[i - 1]</code>，则将 <code>updated[i]</code> 加 1。</li>
+<li>如果 <code>i &lt; n - 1</code> 且 <code>nums[i] &lt;= nums[i + 1]</code>，则将 <code>updated[i]</code> 减 1。</li>
+</ul>
+<p>所有更新都 <strong>同时</strong> 进行，每一处的变化都仅根据当前数组 <code>nums</code> 中的值确定。</p>
+<p>计算出当前步骤的 <code>updated</code> 数组后，令 <code>nums = updated</code>，供下一步使用。</p>
+<p>返回 <strong>恰好</strong> 执行 <code>k</code> 步后的 <code>nums</code>。</p>
+<p><strong>示例 1：</strong></p>
+<p><strong>输入：</strong> nums = [3,1,2,4,2], k = 1</p>
+<p><strong>输出：</strong> [3,0,2,5,2]</p>
+<p><strong>解释：</strong></p>
+<p>初始时，<code>updated = nums = [3, 1, 2, 4, 2]</code>。第 1 步的更新如下：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>i</th>
+<th>nums[i]</th>
+<th>nums[i] &gt; nums[i - 1]</th>
+<th>nums[i] &lt;= nums[i + 1]</th>
+<th>变化量</th>
+<th>updated[i]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>3</td>
+<td>无左侧相邻元素</td>
+<td>False</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>False</td>
+<td>True</td>
+<td>-1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>True</td>
+<td>True</td>
+<td>(+1) + (-1) = 0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>True</td>
+<td>False</td>
+<td>+1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>False</td>
+<td>无右侧相邻元素</td>
+<td>0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>第 1 步结束后，<code>nums = updated = [3, 0, 2, 5, 2]</code>。由于 <code>k = 1</code>，返回 <code>[3, 0, 2, 5, 2]</code>。</p>
+<p><strong>示例 2：</strong></p>
+<p><strong>输入：</strong> nums = [1,1,2,2], k = 2</p>
+<p><strong>输出：</strong> [-1,-1,2,2]</p>
+<p><strong>解释：</strong></p>
+<p>初始时，<code>updated = nums = [1, 1, 2, 2]</code>。第 1 步的更新如下：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>i</th>
+<th>nums[i]</th>
+<th>nums[i] &gt; nums[i - 1]</th>
+<th>nums[i] &lt;= nums[i + 1]</th>
+<th>变化量</th>
+<th>updated[i]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>无左侧相邻元素</td>
+<td>True</td>
+<td>-1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>False</td>
+<td>True</td>
+<td>-1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>True</td>
+<td>True</td>
+<td>(+1) + (-1) = 0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>False</td>
+<td>无右侧相邻元素</td>
+<td>0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>第 1 步结束后，<code>nums = updated = [0, 0, 2, 2]</code>。第 2 步的更新如下：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>i</th>
+<th>nums[i]</th>
+<th>nums[i] &gt; nums[i - 1]</th>
+<th>nums[i] &lt;= nums[i + 1]</th>
+<th>变化量</th>
+<th>updated[i]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>无左侧相邻元素</td>
+<td>True</td>
+<td>-1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>False</td>
+<td>True</td>
+<td>-1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>True</td>
+<td>True</td>
+<td>(+1) + (-1) = 0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>False</td>
+<td>无右侧相邻元素</td>
+<td>0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>第 2 步结束后，<code>nums = updated = [-1, -1, 2, 2]</code>。由于 <code>k = 2</code>，返回 <code>[-1, -1, 2, 2]</code>。</p>
+<p><strong>提示：</strong></p>
+<ul>
+<li><code>2 &lt;= n == nums.length &lt;= 100</code></li>
+<li><code>1 &lt;= nums[i] &lt;= 100</code></li>
+<li><code>1 &lt;= k &lt;= 100</code></li>
+</ul>
+<h4 id="地址"><a href="#地址" class="headerlink" title="地址"></a>地址</h4><p><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-531/problems/k-step-array-simulation/description/">https://leetcode.cn/contest/weekly-contest-531/problems/k-step-array-simulation/description/</a></p>
+<h4 id="题意"><a href="#题意" class="headerlink" title="题意"></a>题意</h4><pre><code class="hljs">模拟
+</code></pre><h4 id="思路"><a href="#思路" class="headerlink" title="思路"></a>思路</h4><ol>
+<li>直接模拟 $k$ 次即可。</li>
+<li>复杂度分析：</li>
+</ol>
+<ul>
+<li>时间复杂度：$O(nk)$，其中 $n$ 表示给定数组的长度， $k$ 表示给定的数。</li>
+<li>空间复杂度：$O(n)$。</li>
+</ul>
+<h4 id="代码"><a href="#代码" class="headerlink" title="代码"></a>代码</h4><figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs C++"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br><span class="hljs-keyword">public</span>:<br>    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">simulateArray</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; nums, <span class="hljs-type">int</span> k)</span> </span>&#123;<br>        <span class="hljs-type">int</span> n = nums.<span class="hljs-built_in">size</span>();<br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; k; j++) &#123;<br>            vector&lt;<span class="hljs-type">int</span>&gt; updated = nums;<br>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;<br>                <span class="hljs-keyword">if</span> (i &gt; <span class="hljs-number">0</span> &amp;&amp; nums[i] &gt; nums[i - <span class="hljs-number">1</span>]) &#123;<br>                    updated[i]++;<br>                &#125;<br>                <span class="hljs-keyword">if</span> (i &lt; n - <span class="hljs-number">1</span> &amp;&amp; nums[i]&lt;= nums[i + <span class="hljs-number">1</span>]) &#123;<br>                    updated[i]--;<br>                &#125;<br>            &#125;<br>            nums = <span class="hljs-built_in">move</span>(updated);<br>        &#125;<br><br>        <span class="hljs-keyword">return</span> nums;<br>    &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+<h3 id="Q2-到达目标单元格的最少步数"><a href="#Q2-到达目标单元格的最少步数" class="headerlink" title="Q2. 到达目标单元格的最少步数"></a><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-531/problems/minimum-steps-to-target-cell/">Q2. 到达目标单元格的最少步数</a></h3><p>给你一个大小为 <code>m × n</code> 的二维整数数组 <code>grid</code> 和一个长度为 2 的整数数组 <code>target</code>，其中 <code>target = [tr, tc]</code> 表示目标单元格。</p>
+<p>每个单元格 <code>(r, c)</code> 都有四个方向：<strong>上</strong>、<strong>下</strong>、<strong>左</strong>和<strong>右</strong>。<strong>开放方向</strong>表示可以穿过单元格在该方向上的边，封闭方向则无法通行。这些方向由一个 4 位整数掩码 <code>grid[r][c]</code> 定义，其中置位表示对应方向开放：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>位下标</th>
+<th>值</th>
+<th>方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>上</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>右</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>下</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8</td>
+<td>左</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>你可以沿开放方向从一个单元格移动到相邻单元格。对于任意两个相邻单元格，它们的公共边在两个单元格中要么都开放，要么都封闭。</p>
+<p>你只能从具有朝向网格外部的开放方向的边界单元格进入网格。进入网格或在相邻单元格之间移动一次，均计为 1 步。</p>
+<p>返回到达单元格 <code>target</code> 所需的 <strong>最少</strong> 步数。如果无法到达，则返回 -1。</p>
+<p><strong>示例 1：</strong></p>
+<p><img src="https://assets.leetcode.com/uploads/2026/12/03/4803_1_fix3.png" srcset="/img/loading.gif" lazyload alt="img"></p>
+<p><strong>输入：</strong> grid = [[3,12,0],[0,3,8]], target = [1,2]</p>
+<p><strong>输出：</strong> 4</p>
+<p><strong>解释：</strong></p>
+<p>路径上相关单元格的开放方向如下：</p>
+<ul>
+<li><code>grid[0][0] = 3 (0011)</code> → 上、右。由于第 0 行位于网格的上边界，向上的开放方向朝向网格外部，因此可以从这里进入。</li>
+<li><code>grid[0][1] = 12 (1100)</code> → 下、左。</li>
+<li><code>grid[1][1] = 3 (0011)</code> → 上、右。</li>
+<li><code>grid[1][2] = 8 (1000)</code> → 左。</li>
+</ul>
+<p>到达 <code>target = [1, 2]</code> 的最优路径如下：</p>
+<ol>
+<li>从网格外部穿过单元格 <code>(0, 0)</code> 开放的上边进入该单元格（1 步）。</li>
+<li>向右移动到单元格 <code>(0, 1)</code>（1 步）。</li>
+<li>向下移动到单元格 <code>(1, 1)</code>（1 步）。</li>
+<li>向右移动到单元格 <code>(1, 2)</code>（1 步）。</li>
+</ol>
+<p>因此，答案为 4。</p>
+<p><strong>示例 2：</strong></p>
+<p><img src="https://assets.leetcode.com/uploads/2026/12/03/4803_2_fix.png" srcset="/img/loading.gif" lazyload alt="img"></p>
+<p><strong>输入：</strong> grid = [[6,12],[3,9]], target = [1,1]</p>
+<p><strong>输出：</strong> -1</p>
+<p><strong>解释：</strong></p>
+<p>各单元格的开放方向如下：</p>
+<ul>
+<li><code>grid[0][0] = 6 (0110)</code> → 右、下。</li>
+<li><code>grid[0][1] = 12 (1100)</code> → 下、左。</li>
+<li><code>grid[1][0] = 3 (0011)</code> → 上、右。</li>
+<li><code>grid[1][1] = 9 (1001)</code> → 上、左。</li>
+</ul>
+<p>所有开放方向都通向相邻单元格，没有任何开放方向朝向网格外部。由于没有合法的入口，无法到达目标单元格。</p>
+<p><strong>示例 3：</strong></p>
+<p><strong>输入：</strong> grid = [[1]], target = [0,0]</p>
+<p><strong>输出：</strong> 1</p>
+<p><strong>解释：</strong></p>
+<p>单元格 <code>(0, 0)</code> 的值为 1（向上开放）。由于第 0 行位于网格的上边界，这个方向朝向网格外部。直接进入该单元格，只需 1 步即可到达目标。</p>
+<p><strong>提示：</strong></p>
+<ul>
+<li><code>1 &lt;= m == grid.length, n == grid[i].length &lt;= 1000</code></li>
+<li><code>1 &lt;= m * n &lt;= 105</code></li>
+<li><code>0 &lt;= grid[r][c] &lt;= 15</code></li>
+<li><code>target = [tr, tc]</code></li>
+<li><code>0 &lt;= tr &lt; m</code></li>
+<li><code>0 &lt;= tc &lt; n</code></li>
+<li>对于任意两个相邻单元格，它们的公共边在两个单元格中要么都开放，要么都封闭。</li>
+</ul>
+<p><strong>提示：</strong></p>
+<ul>
+<li><code>2 &lt;= n &lt;= 105</code></li>
+<li><code>1 &lt;= k &lt; n</code></li>
+</ul>
+<h3 id="地址-1"><a href="#地址-1" class="headerlink" title="地址"></a>地址</h3><p><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-531/problems/minimum-steps-to-target-cell/">https://leetcode.cn/contest/weekly-contest-531/problems/minimum-steps-to-target-cell/</a></p>
+<h4 id="题意-1"><a href="#题意-1" class="headerlink" title="题意"></a>题意</h4><pre><code class="hljs">广度优先搜索
+</code></pre><h4 id="思路-1"><a href="#思路-1" class="headerlink" title="思路"></a>思路</h4><ol>
+<li><p>题目也是非常简单的题目，无非加了移动防线限制，我们每次检测每个格子可移动的方向，并进行 $BFS$ 扩展，直到到达目标格子则停止扩展；</p>
+</li>
+<li><p>复杂度分析：</p>
+</li>
+</ol>
+<ul>
+<li>时间复杂度：$O(mn)$，其中 $mn$  表示给定的二维数组的行数与列数</li>
+<li>空间复杂度：$O(mn)$，其中 $mn$  表示给定的二维数组的行数与列数</li>
+</ul>
+<h4 id="代码-1"><a href="#代码-1" class="headerlink" title="代码"></a>代码</h4><figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br></pre></td><td class="code"><pre><code class="hljs c++"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br><span class="hljs-keyword">public</span>:<br>    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">minStepsToTarget</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; grid, vector&lt;<span class="hljs-type">int</span>&gt;&amp; target)</span> </span>&#123;<br>        <span class="hljs-type">int</span> m = grid.<span class="hljs-built_in">size</span>();<br>        <span class="hljs-type">int</span> n = grid[<span class="hljs-number">0</span>].<span class="hljs-built_in">size</span>();<br>        <span class="hljs-type">int</span> dirs[<span class="hljs-number">4</span>][<span class="hljs-number">2</span>] = &#123;&#123;<span class="hljs-number">-1</span>, <span class="hljs-number">0</span>&#125;, &#123;<span class="hljs-number">0</span>, <span class="hljs-number">1</span>&#125;, &#123;<span class="hljs-number">1</span>, <span class="hljs-number">0</span>&#125;, &#123;<span class="hljs-number">0</span>, <span class="hljs-number">-1</span>&#125;&#125;;<br><br>        queue&lt;pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&gt; q;<br>        vector&lt;vector&lt;<span class="hljs-type">bool</span>&gt;&gt; <span class="hljs-built_in">visit</span>(m, <span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">bool</span>&gt;(n, <span class="hljs-literal">false</span>));<br><br>        <span class="hljs-comment">// 第 0 行（顶部边界）：看上开口（1）</span><br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; n; j++) &#123;<br>            <span class="hljs-keyword">if</span> ((grid[<span class="hljs-number">0</span>][j] &amp; <span class="hljs-number">1</span>) &amp;&amp; !visit[<span class="hljs-number">0</span>][j]) &#123;<br>                visit[<span class="hljs-number">0</span>][j] = <span class="hljs-literal">true</span>;<br>                q.<span class="hljs-built_in">emplace</span>(<span class="hljs-number">0</span>, j);<br>            &#125;<br>        &#125;<br>        <span class="hljs-comment">// 第 m-1 行（底部边界）：看下开口（4）</span><br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; n; j++) &#123;<br>            <span class="hljs-keyword">if</span> ((grid[m - <span class="hljs-number">1</span>][j] &amp; <span class="hljs-number">4</span>) &amp;&amp; !visit[m - <span class="hljs-number">1</span>][j]) &#123;<br>                visit[m - <span class="hljs-number">1</span>][j] = <span class="hljs-literal">true</span>;<br>                q.<span class="hljs-built_in">emplace</span>(m - <span class="hljs-number">1</span>, j);<br>            &#125;<br>        &#125;<br>        <span class="hljs-comment">// 第 0 列（左边界）：看左开口（8）</span><br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++) &#123;<br>            <span class="hljs-keyword">if</span> ((grid[i][<span class="hljs-number">0</span>] &amp; <span class="hljs-number">8</span>) &amp;&amp; !visit[i][<span class="hljs-number">0</span>]) &#123;<br>                visit[i][<span class="hljs-number">0</span>] = <span class="hljs-literal">true</span>;<br>                q.<span class="hljs-built_in">emplace</span>(i, <span class="hljs-number">0</span>);<br>            &#125;<br>        &#125;<br>        <span class="hljs-comment">// 第 n-1 列（右边界）：看右开口（2）</span><br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++) &#123;<br>            <span class="hljs-keyword">if</span> ((grid[i][n - <span class="hljs-number">1</span>] &amp; <span class="hljs-number">2</span>) &amp;&amp; !visit[i][n - <span class="hljs-number">1</span>]) &#123;<br>                visit[i][n - <span class="hljs-number">1</span>] = <span class="hljs-literal">true</span>;<br>                q.<span class="hljs-built_in">emplace</span>(i, n - <span class="hljs-number">1</span>);<br>            &#125;<br>        &#125;<br><br>        <span class="hljs-type">int</span> step = <span class="hljs-number">1</span>;<br>        <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>()) &#123;<br>            <span class="hljs-type">int</span> sz = q.<span class="hljs-built_in">size</span>();<br>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">0</span>; k &lt; sz; k++) &#123;<br>                <span class="hljs-keyword">auto</span> [cx, cy] = q.<span class="hljs-built_in">front</span>();<br>                q.<span class="hljs-built_in">pop</span>();<br><br>                <span class="hljs-keyword">if</span> (cx == target[<span class="hljs-number">0</span>] &amp;&amp; cy == target[<span class="hljs-number">1</span>]) &#123;<br>                    <span class="hljs-keyword">return</span> step;<br>                &#125;<br><br>                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> d = <span class="hljs-number">0</span>; d &lt; <span class="hljs-number">4</span>; d++) &#123;<br>                    <span class="hljs-keyword">if</span> (grid[cx][cy] &amp; (<span class="hljs-number">1</span> &lt;&lt; d)) &#123;<br>                        <span class="hljs-type">int</span> nx = cx + dirs[d][<span class="hljs-number">0</span>];<br>                        <span class="hljs-type">int</span> ny = cy + dirs[d][<span class="hljs-number">1</span>];<br>                        <span class="hljs-keyword">if</span> (nx &lt; <span class="hljs-number">0</span> || ny &lt; <span class="hljs-number">0</span> || nx &gt;= m || ny &gt;= n) <span class="hljs-keyword">continue</span>;<br>                        <span class="hljs-keyword">if</span> (visit[nx][ny]) <span class="hljs-keyword">continue</span>;<br>                        visit[nx][ny] = <span class="hljs-literal">true</span>;<br>                        q.<span class="hljs-built_in">emplace</span>(nx, ny);<br>                    &#125;<br>                &#125;<br>            &#125;<br>            step++;<br>        &#125;<br><br>        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>    &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+<hr>
+<h3 id="Q3-使数组变为回文数组的最少操作次数"><a href="#Q3-使数组变为回文数组的最少操作次数" class="headerlink" title="Q3. 使数组变为回文数组的最少操作次数"></a><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-531/problems/minimum-operations-to-make-array-palindromic/">Q3. 使数组变为回文数组的最少操作次数</a></h3><p>给你一个整数数组 <code>nums</code>。</p>
+<p>你可以执行下述操作 <strong>任意</strong> 次（包括零次）：</p>
+<ul>
+<li>选择两个整数 <code>x</code> 和 <code>y</code>，将 <code>nums</code> 中所有值为 <code>x</code> 的元素替换为 <code>y</code>。</li>
+</ul>
+<p>返回将 <code>nums</code> 变成 <strong>回文数组</strong> 所需的 <strong>最少</strong>操作次数。</p>
+<p>如果一个数组从左到右和从右到左读取的结果相同，则称它为 <strong>回文数组</strong>。</p>
+<p><strong>示例 1：</strong></p>
+<p><strong>输入：</strong> nums = [1,2,3,3,1,4]</p>
+<p><strong>输出：</strong> 2</p>
+<p><strong>解释：</strong></p>
+<p>以下是一种将 <code>nums</code> 变成回文数组的操作序列：</p>
+<ul>
+<li>选择 <code>x = 1</code> 和 <code>y = 4</code>，将 <code>nums</code> 变为 <code>[4, 2, 3, 3, 4, 4]</code>。</li>
+<li>选择 <code>x = 2</code> 和 <code>y = 4</code>，将 <code>nums</code> 变为 <code>[4, 4, 3, 3, 4, 4]</code>，这是一个回文数组。</li>
+</ul>
+<p><strong>示例 2：</strong></p>
+<p><strong>输入：</strong> nums = [1,2,3,4,5]</p>
+<p><strong>输出：</strong> 2</p>
+<p><strong>解释：</strong></p>
+<p>以下是一种将 <code>nums</code> 变成回文数组的操作序列：</p>
+<ul>
+<li>选择 <code>x = 1</code> 和 <code>y = 5</code>，将 <code>nums</code> 变为 <code>[5, 2, 3, 4, 5]</code>。</li>
+<li>选择 <code>x = 4</code> 和 <code>y = 2</code>，将 <code>nums</code> 变为 <code>[5, 2, 3, 2, 5]</code>，这是一个回文数组。</li>
+</ul>
+<p><strong>示例 3：</strong></p>
+<p><strong>输入：</strong> nums = [3,4,3]</p>
+<p><strong>输出：</strong> 0</p>
+<p><strong>解释：</strong></p>
+<p><code>nums</code> 已经是一个回文数组。</p>
+<p><strong>提示：</strong></p>
+<ul>
+<li><code>1 &lt;= nums.length &lt;= 105</code></li>
+<li><code>1 &lt;= nums[i] &lt;= 109</code></li>
+</ul>
+<h3 id="地址-2"><a href="#地址-2" class="headerlink" title="地址"></a>地址</h3><p><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-530/problems/maximum-billboard-revenue/description/">https://leetcode.cn/contest/weekly-contest-530/problems/maximum-billboard-revenue/description/</a></p>
+<h4 id="题意-2"><a href="#题意-2" class="headerlink" title="题意"></a>题意</h4><figure class="highlight"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs">并查集<br></code></pre></td></tr></table></figure>
+<h4 id="思路-2"><a href="#思路-2" class="headerlink" title="思路"></a>思路</h4><ol>
+<li>我们直到对于 $s[i] \neq s[n - 1-i]$，此时必须要操作使得 $s[i] = s[n - 1-1]$，但我们可以同时变为 $s[i]$ 或者同时变为 $s[n -1-i]$，因此我们可以使用并查集将变为相同元素的位置加入到同一个集合，接着我们进行集合合并，遍历完成后意味着同一个集合的元素一定需要变为相同元素，假设不同元素的个数有 $m$ 个，此时存在 $n$ 个不同的集合，此时需要的最少操作此时即为 $m -n$ 次操作；</li>
+<li>复杂度分析：</li>
+</ol>
+<ul>
+<li>时间复杂度：$𝑂(n \log n)$，其中 $n$ 表示给定数组的长度；</li>
+<li>空间复杂度：$𝑂(n)$，其中 $n$ 表示给定节数组的长度；</li>
+</ul>
+<h4 id="代码-2"><a href="#代码-2" class="headerlink" title="代码"></a>代码</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">UnionFind</span> &#123;<br>public:<br>    UnionFind(<span class="hljs-built_in">int</span> n) &#123;<br>        parent =  vector&lt;<span class="hljs-built_in">int</span>&gt;(n);<br>        rank = vector&lt;<span class="hljs-built_in">int</span>&gt;(n);<br>        sz = vector&lt;<span class="hljs-built_in">int</span>&gt;(n);<br>        <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;<br>            parent[i] = i;<br>            sz[i] = <span class="hljs-number">1</span>;<br>        &#125;<br>    &#125;<br><br>    void uni(<span class="hljs-built_in">int</span> x, <span class="hljs-built_in">int</span> y) &#123;<br>        <span class="hljs-built_in">int</span> rootx = find(x);<br>        <span class="hljs-built_in">int</span> rooty = find(y);<br>        <span class="hljs-keyword">if</span> (rootx != rooty) &#123;<br>            <span class="hljs-keyword">if</span> (rank[rootx] &gt; rank[rooty]) &#123;<br>                parent[rooty] = rootx;<br>                sz[rootx] += sz[rooty];<br>            &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (rank[rootx] &lt; rank[rooty]) &#123;<br>                parent[rootx] = rooty;<br>                sz[rooty] += sz[rootx];<br>            &#125; <span class="hljs-keyword">else</span> &#123;<br>                parent[rooty] = rootx;<br>                rank[rootx]++;<br>                sz[rootx] += sz[rooty];<br>            &#125;<br>        &#125;<br>    &#125;<br><br>    <span class="hljs-built_in">int</span> find(<span class="hljs-built_in">int</span> x) &#123;<br>        <span class="hljs-keyword">if</span> (parent[x] != x) &#123;<br>            parent[x] = find(parent[x]);<br>        &#125;<br>        <span class="hljs-keyword">return</span> parent[x];<br>    &#125;<br><br>    <span class="hljs-built_in">int</span> size(<span class="hljs-built_in">int</span> x) &#123;<br>        <span class="hljs-keyword">return</span> sz[find(x)];<br>    &#125;<br><br>    <span class="hljs-built_in">bool</span> connect(<span class="hljs-built_in">int</span> x, <span class="hljs-built_in">int</span> y) &#123;<br>        <span class="hljs-keyword">return</span> find(x) == find(y);<br>    &#125;<br>private:<br>    vector&lt;<span class="hljs-built_in">int</span>&gt; parent;<br>    vector&lt;<span class="hljs-built_in">int</span>&gt; rank;<br>    vector&lt;<span class="hljs-built_in">int</span>&gt; sz;<br>&#125;;<br><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br>public:<br>    <span class="hljs-built_in">int</span> minOperations(vector&lt;<span class="hljs-built_in">int</span>&gt;&amp; nums) &#123;<br>        <span class="hljs-built_in">int</span> n = nums.<span class="hljs-title function_ invoke__">size</span>();<br>        unordered_map&lt;<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>&gt; <span class="hljs-built_in">id</span>;<br>        vector&lt;<span class="hljs-built_in">int</span>&gt; vals;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> x : nums) &#123;<br>            <span class="hljs-keyword">if</span> (<span class="hljs-built_in">id</span>.<span class="hljs-title function_ invoke__">find</span>(x) == <span class="hljs-built_in">id</span>.<span class="hljs-title function_ invoke__">end</span>()) &#123;<br>                <span class="hljs-built_in">id</span>[x] = vals.<span class="hljs-title function_ invoke__">size</span>();<br>                vals.<span class="hljs-title function_ invoke__">push_back</span>(x);<br>            &#125;<br>        &#125;<br><br>        <span class="hljs-built_in">int</span> m = vals.<span class="hljs-title function_ invoke__">size</span>();<br>        UnionFind uf(m);<br>        <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">0</span>; i &lt; n / <span class="hljs-number">2</span>; i++) &#123;<br>            <span class="hljs-built_in">int</span> a = nums[i];<br>            <span class="hljs-built_in">int</span> b = nums[n - <span class="hljs-number">1</span> - i];<br>            <span class="hljs-keyword">if</span> (a != b) &#123;<br>                uf.<span class="hljs-title function_ invoke__">uni</span>(<span class="hljs-built_in">id</span>[a], <span class="hljs-built_in">id</span>[b]);<br>            &#125;<br>        &#125;<br><br>        unordered_set&lt;<span class="hljs-built_in">int</span>&gt; roots;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++) &#123;<br>            roots.<span class="hljs-title function_ invoke__">insert</span>(uf.<span class="hljs-title function_ invoke__">find</span>(i));<br>        &#125;<br>        <span class="hljs-keyword">return</span> m - (<span class="hljs-built_in">int</span>)roots.<span class="hljs-title function_ invoke__">size</span>();<br>    &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+<h3 id="Q4-通过反转前缀对数组排序-II"><a href="#Q4-通过反转前缀对数组排序-II" class="headerlink" title="Q4. 通过反转前缀对数组排序 II"></a><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-531/problems/sort-array-using-prefix-reversals-ii/">Q4. 通过反转前缀对数组排序 II</a></h3><p>给你一个长度为 <code>n</code> 的整数数组 <code>nums</code>，其中 <code>nums</code> 是区间 <code>[0, n - 1]</code> 内所有整数的一个 <strong>排列</strong>。</p>
+<p>另给你两个长度相同的整数数组 <code>pre</code> 和 <code>cost</code>。</p>
+<p>每次操作，选择一个下标 <code>i</code>，反转 <code>nums</code> 的前 <code>pre[i]</code> 个元素，代价为 <code>cost[i]</code>。你可以执行任意次操作。</p>
+<p>例如，反转 <code>[3, 0, 2, 1]</code> 的前 3 个元素，得到 <code>[2, 0, 3, 1]</code>。</p>
+<p>返回将数组按 <strong>升序</strong> 排列所需的 <strong>最小总代价</strong>。如果 <strong>无法</strong> 对数组完成排序，则返回 -1。</p>
+<p>数组的 <strong>前缀</strong> 由其前 <code>x</code> 个元素组成，其中 <code>1 &lt;= x &lt;= n</code>。</p>
+<p><strong>排列</strong> 是将一个数组的所有元素重新排列后得到的序列。</p>
+<p><strong>示例 1：</strong></p>
+<p><strong>输入：</strong> nums = [3,2,0,1], pre = [2,3,4], cost = [2,3,7]</p>
+<p><strong>输出：</strong> 9</p>
+<p><strong>解释：</strong></p>
+<ul>
+<li>反转前 <code>pre[2] = 4</code> 个元素，代价为 <code>cost[2] = 7</code>，得到 <code>nums = [1, 0, 2, 3]</code>。</li>
+<li>反转前 <code>pre[0] = 2</code> 个元素，代价为 <code>cost[0] = 2</code>，得到 <code>nums = [0, 1, 2, 3]</code>。</li>
+<li>总代价为 <code>7 + 2 = 9</code>。</li>
+</ul>
+<p><strong>示例 2：</strong></p>
+<p><strong>输入：</strong> nums = [2,1,0], pre = [2,1], cost = [5,8]</p>
+<p><strong>输出：</strong> -1</p>
+<p><strong>解释：</strong></p>
+<p>使用给定的前缀长度无法完成排序，因此答案为 -1。</p>
+<p><strong>示例 3：</strong></p>
+<p><strong>输入：</strong> nums = [0,1,3,2], pre = [2,3,4], cost = [1,1,9]</p>
+<p><strong>输出：</strong> 12</p>
+<p><strong>解释：</strong></p>
+<ul>
+<li>反转前 <code>pre[1] = 3</code> 个元素，代价为 <code>cost[1] = 1</code>，得到 <code>nums = [3, 1, 0, 2]</code>。</li>
+<li>反转前 <code>pre[2] = 4</code> 个元素，代价为 <code>cost[2] = 9</code>，得到 <code>nums = [2, 0, 1, 3]</code>。</li>
+<li>反转前 <code>pre[1] = 3</code> 个元素，代价为 <code>cost[1] = 1</code>，得到 <code>nums = [1, 0, 2, 3]</code>。</li>
+<li>反转前 <code>pre[0] = 2</code> 个元素，代价为 <code>cost[0] = 1</code>，得到 <code>nums = [0, 1, 2, 3]</code>。</li>
+<li>总代价为 <code>1 + 9 + 1 + 1 = 12</code>。</li>
+</ul>
+<p><strong>提示：</strong></p>
+<ul>
+<li><code>1 &lt;= n == nums.length &lt;= 8</code></li>
+<li><code>0 &lt;= nums[i] &lt;= n - 1</code></li>
+<li><code>1 &lt;= pre.length == cost.length &lt;= n</code></li>
+<li><code>1 &lt;= pre[i] &lt;= n</code></li>
+<li><code>1 &lt;= cost[i] &lt;= 105</code></li>
+<li><code>nums</code> 是从 0 到 <code>n - 1</code> 的所有整数的一个排列。</li>
+<li><code>pre</code> 中的整数 <strong>互不相同</strong>。</li>
+</ul>
+<h3 id="地址-3"><a href="#地址-3" class="headerlink" title="地址"></a>地址</h3><p><a target="_blank" rel="noopener" href="https://leetcode.cn/contest/weekly-contest-530/problems/weighted-range-sum-queries/description/">https://leetcode.cn/contest/weekly-contest-530/problems/weighted-range-sum-queries/description/</a></p>
+<h3 id="题意-3"><a href="#题意-3" class="headerlink" title="题意"></a>题意</h3><blockquote>
+<p> 线段树</p>
+</blockquote>
+<h4 id="思路-3"><a href="#思路-3" class="headerlink" title="思路"></a>思路</h4><ol>
+<li></li>
+<li><p>复杂度分析：</p>
+</li>
+</ol>
+<ul>
+<li>时间复杂度：$𝑂(n \log n)$，其中 $n$ 表示给定的数组的长度.</li>
+<li>空间复杂度：$𝑂(n \log n)$，其中 $n$ 表示给定的数组的长度.</li>
+</ul>
+<h4 id="代码-3"><a href="#代码-3" class="headerlink" title="代码"></a>代码</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-comment">#define CHL(x) (x * 2)</span><br><span class="hljs-comment">#define CHR(x) (x * 2 + 1)</span><br><br>const <span class="hljs-built_in">int</span> MAXN = <span class="hljs-number">4e5</span> + <span class="hljs-number">7</span>;<br><br>struct SegTreeNode &#123;<br>    <span class="hljs-built_in">int</span> l, r;<br>    long long <span class="hljs-built_in">sum</span>;<br>&#125;;<br><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">SegTree</span>&#123;<br>private:<br>    vector&lt;SegTreeNode&gt; tree;<br>    vector&lt;long long&gt; nums;<br>public:<br>    SegTree(vector&lt;long long&gt; &amp;_nums) &#123;<br>        <span class="hljs-built_in">int</span> n = _nums.<span class="hljs-title function_ invoke__">size</span>();<br>        this-&gt;nums = _nums;<br>        this-&gt;tree = vector&lt;SegTreeNode&gt;(<span class="hljs-number">4</span> * n + <span class="hljs-number">5</span>);<br>        buildTree(<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, n - <span class="hljs-number">1</span>);<br>    &#125;<br>    <br>    void pushUpTree(<span class="hljs-built_in">int</span> idx) &#123;<br>        tree[idx].<span class="hljs-property">sum</span> = tree[CHL(idx)].<span class="hljs-property">sum</span> + tree[CHR(idx)].<span class="hljs-property">sum</span>;<br>    &#125;<br>    <br>    void buildTree(<span class="hljs-built_in">int</span> idx, <span class="hljs-built_in">int</span> l, <span class="hljs-built_in">int</span> r) &#123;<br>        <span class="hljs-keyword">if</span> (l &gt; r) &#123;<br>            <span class="hljs-keyword">return</span>;<br>        &#125;<br>        <span class="hljs-keyword">if</span> (l == r) &#123;<br>            tree[idx].<span class="hljs-property">l</span> = tree[idx].<span class="hljs-property">r</span> = l;<br>            tree[idx].<span class="hljs-property">sum</span> = nums[l];<br>            <span class="hljs-keyword">return</span>;<br>        &#125;<br>        tree[idx].<span class="hljs-property">l</span> = l;<br>        tree[idx].<span class="hljs-property">r</span> = r;<br>        <span class="hljs-built_in">int</span> mid = (l + r) / <span class="hljs-number">2</span>;<br>        buildTree(CHL(idx), l, mid);<br>        buildTree(CHR(idx), mid + <span class="hljs-number">1</span>, r);<br>        pushUpTree(idx);<br>    &#125;<br>    <br>    void updateTree(<span class="hljs-built_in">int</span> x, long long val, <span class="hljs-built_in">int</span> idx) &#123;<br>        <span class="hljs-keyword">if</span> (x &lt; tree[idx].<span class="hljs-property">l</span> || x &gt; tree[idx].<span class="hljs-property">r</span>) &#123;<br>            <span class="hljs-keyword">return</span>;<br>        &#125;<br>        <span class="hljs-keyword">if</span> (x == tree[idx].<span class="hljs-property">l</span> &amp;&amp; x == tree[idx].<span class="hljs-property">r</span>) &#123;<br>            tree[idx].<span class="hljs-property">sum</span> = val;<br>            <span class="hljs-keyword">return</span>;<br>        &#125;<br>        <span class="hljs-built_in">int</span> mid = (tree[idx].<span class="hljs-property">l</span> + tree[idx].<span class="hljs-property">r</span>) / <span class="hljs-number">2</span>;<br>        <span class="hljs-keyword">if</span> (x &lt;= mid) &#123;<br>            updateTree(x, val, CHL(idx));<br>        &#125; <span class="hljs-keyword">else</span> &#123;<br>            updateTree(x, val, CHR(idx));<br>        &#125;<br>        pushUpTree(idx);<br>    &#125;<br>    <br>    long long queryTree(<span class="hljs-built_in">int</span> l, <span class="hljs-built_in">int</span> r, <span class="hljs-built_in">int</span> idx) &#123;<br>        <span class="hljs-keyword">if</span> (r &lt; tree[idx].<span class="hljs-property">l</span> || l &gt; tree[idx].<span class="hljs-property">r</span>) &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>        &#125;<br>        <span class="hljs-keyword">if</span> (l &lt;= tree[idx].<span class="hljs-property">l</span> &amp;&amp; r &gt;= tree[idx].<span class="hljs-property">r</span>) &#123;<br>            <span class="hljs-keyword">return</span> tree[idx].<span class="hljs-property">sum</span>;<br>        &#125;<br>        <span class="hljs-built_in">int</span> mid = (tree[idx].<span class="hljs-property">l</span> + tree[idx].<span class="hljs-property">r</span>) / <span class="hljs-number">2</span>;<br>        <span class="hljs-keyword">if</span> (r &lt;= mid) &#123;<br>            <span class="hljs-keyword">return</span> queryTree(l, r, CHL(idx));<br>        &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (l &gt; mid) &#123;<br>            <span class="hljs-keyword">return</span> queryTree(l, r, CHR(idx));<br>        &#125; <span class="hljs-keyword">else</span> &#123;<br>            <span class="hljs-keyword">return</span> queryTree(l, mid, CHL(idx)) + queryTree(mid + <span class="hljs-number">1</span>, r, CHR(idx));<br>        &#125;<br>    &#125;<br>&#125;;<br><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br>public:<br>    vector&lt;long long&gt; rangeWeightedSum(vector&lt;<span class="hljs-built_in">int</span>&gt;&amp; nums, vector&lt;vector&lt;<span class="hljs-built_in">int</span>&gt;&gt;&amp; queries) &#123;<br>        <span class="hljs-built_in">int</span> n = nums.<span class="hljs-title function_ invoke__">size</span>();<br>        vector&lt;long long&gt; brr(n);<br>        vector&lt;long long&gt; arr(n);<br>        <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;<br>            arr[i] = (long long)nums[i] * (i + <span class="hljs-number">1</span>);<br>            brr[i] = nums[i];<br>        &#125;<br>        SegTree tree1(arr);<br>        SegTree tree2(brr);<br>        vector&lt;long long&gt; ans;      <br>        <span class="hljs-keyword">for</span> (auto q : queries) &#123;<br>            <span class="hljs-keyword">if</span> (q[<span class="hljs-number">0</span>] == <span class="hljs-number">1</span>) &#123;<br>                <span class="hljs-built_in">int</span> idx = q[<span class="hljs-number">1</span>], val = q[<span class="hljs-number">2</span>];<br>                tree1.<span class="hljs-title function_ invoke__">updateTree</span>(idx, (long long)val * (idx + <span class="hljs-number">1</span>), <span class="hljs-number">1</span>);<br>                tree2.<span class="hljs-title function_ invoke__">updateTree</span>(idx, (long long)val, <span class="hljs-number">1</span>);<br>            &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (q[<span class="hljs-number">0</span>] == <span class="hljs-number">2</span>) &#123;<br>                <span class="hljs-built_in">int</span> l = q[<span class="hljs-number">1</span>], r = q[<span class="hljs-number">2</span>];<br>                long long total = tree1.<span class="hljs-title function_ invoke__">queryTree</span>(l, r, <span class="hljs-number">1</span>) -  tree2.<span class="hljs-title function_ invoke__">queryTree</span>(l, r, <span class="hljs-number">1</span>) * l;<br>                ans.<span class="hljs-title function_ invoke__">emplace_back</span>(total);<br>            &#125;<br>        &#125;<br><br>        <span class="hljs-keyword">return</span> ans;<br>    &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+<p>欢迎关注和打赏，感谢支持！</p>
+<ul>
+<li><p>关注我的博客: <a target="_blank" rel="noopener" href="https://mike-box.github.io/">https://mike-box.github.io/</a></p>
+</li>
+<li><p>关注我的知乎：<a target="_blank" rel="noopener" href="https://www.zhihu.com/people/da-hua-niu">https://www.zhihu.com/people/da-hua-niu</a></p>
+</li>
+<li><p>关注我的微信公众号: 哪些奋斗者</p>
+<p><img src="https://raw.githubusercontent.com/mike-box/pic/main/qrcode_for_gh_f998262ac369_344.jpg" srcset="/img/loading.gif" lazyload alt=""></p>
+</li>
+</ul>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B/" class="category-chain-item">力扣周赛</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E9%A2%98%E8%A7%A3/" class="print-no-link">#题解</a>
+      
+        <a href="/tags/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B%E8%B5%9B/" class="print-no-link">#力扣周赛赛</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>leetcode biweekly contest 531</div>
+      <div>http://example.com/2026/12/31/力扣周赛题解/243/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>Author</div>
+          <div>Mike Meng</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Posted on</div>
+          <div>December 31, 2026</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>Licensed under</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - Attribution">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/31/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B%E9%A2%98%E8%A7%A3/241/" title="leetcode biweekly contest 529">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">leetcode biweekly contest 529</span>
+                        <span class="visible-mobile">Previous</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/31/%E5%8A%9B%E6%89%A3%E5%91%A8%E8%B5%9B%E9%A2%98%E8%A7%A3/242/" title="leetcode biweekly contest 530">
+                        <span class="hidden-mobile">leetcode biweekly contest 530</span>
+                        <span class="visible-mobile">Next</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>Table of Contents</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
+  </noscript>
+</body>
+</html>
